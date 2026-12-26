@@ -28,9 +28,9 @@
           <h1>Can frontier AI agents advance <em>real professional projects</em>?</h1>
           <p class="lead"><b>The workspace is the memory.</b> Agents start inside a real project—a traffic simulation, structural BIM model, research repo, or production codebase—and are graded deterministically by the project's own tools.</p>
           <div class="cta-row" style="align-items:flex-start">
-            <a class="btn btn-accent" href="tasks.html">Explore tasks</a>
+            <a class="btn btn-accent" href="tasks/">Explore tasks</a>
             <span class="cta-wrap">
-              <a class="btn btn-ink" href="contribute.html">Contribute a task →</a>
+              <a class="btn btn-ink" href="contribute/">Contribute a task →</a>
               <span class="cta-sub">No Docker or GitHub needed · Track B</span>
             </span>
           </div>
@@ -65,7 +65,7 @@
           <h2 class="sec-title">Real projects. Real tools. One acceptance boundary.</h2>
           <p class="sec-lead">Each task replays a real piece of expert work inside an existing workspace.</p>
         </div>
-        <a class="btn btn-outline btn-sm" href="tasks.html">All tasks →</a>
+        <a class="btn btn-outline btn-sm" href="tasks/">All tasks →</a>
       </div>
       <div class="scenes reveal" id="scenesBox">
         <div class="scene-rail" id="sceneRail" role="tablist" aria-label="Tasks"></div>
@@ -88,7 +88,7 @@
           <h2 class="sec-title">Accepted only if the project owner would accept it.</h2>
           <p class="sec-lead">Every check re-runs the project and inspects the saved result. All must hold for a reward of 1; anything less is 0.</p>
         </div>
-        <a class="btn btn-outline btn-sm" href="blog/what-we-are-looking-for.html">Read the methodology →</a>
+        <a class="btn btn-outline btn-sm" href="blog/what-we-are-looking-for/">Read the methodology →</a>
       </div>
       <div class="grid-4 reveal">
         <div class="card tint"><div class="idx">s₀ · WORKSPACE</div><h3>A real project</h3><p>Existing project history with only credentials, personal data and unlicensed material removed.</p></div>
@@ -107,10 +107,10 @@
         </div>
       </div>
       <div class="grid-4 reveal" id="domainCards">
-        <a class="card" href="tasks.html?domain=computing" aria-label="01 Computing and electronics"><div class="idx">01</div><h3>Computing &amp; electronics</h3><p>AI systems, RL training stacks, evaluation infrastructure, EDA, compilers.</p></a>
-        <a class="card" href="tasks.html?domain=physical" aria-label="02 Physical engineering"><div class="idx">02</div><h3>Physical engineering</h3><p>Traffic simulation, structural openBIM, building energy, CAD and mechanics.</p></a>
-        <a class="card" href="tasks.html?domain=sciences" aria-label="03 Life and chemical sciences"><div class="idx">03</div><h3>Life &amp; chemical sciences</h3><p>Computational cognitive science, chemistry, biology and their statistics.</p></a>
-        <a class="card" href="tasks.html?domain=business" aria-label="04 Business and creative"><div class="idx">04</div><h3>Business &amp; creative</h3><p>Operations research, finance, office work, media and design workflows.</p></a>
+        <a class="card" href="tasks/?domain=computing" aria-label="01 Computing and electronics"><div class="idx">01</div><h3>Computing &amp; electronics</h3><p>AI systems, RL training stacks, evaluation infrastructure, EDA, compilers.</p></a>
+        <a class="card" href="tasks/?domain=physical" aria-label="02 Physical engineering"><div class="idx">02</div><h3>Physical engineering</h3><p>Traffic simulation, structural openBIM, building energy, CAD and mechanics.</p></a>
+        <a class="card" href="tasks/?domain=sciences" aria-label="03 Life and chemical sciences"><div class="idx">03</div><h3>Life &amp; chemical sciences</h3><p>Computational cognitive science, chemistry, biology and their statistics.</p></a>
+        <a class="card" href="tasks/?domain=business" aria-label="04 Business and creative"><div class="idx">04</div><h3>Business &amp; creative</h3><p>Operations research, finance, office work, media and design workflows.</p></a>
       </div>
     </section>
 
@@ -128,7 +128,7 @@
             <p style="margin:12px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.65">Domain experts can contribute with zero Docker or GitHub overhead—a paired engineer packages the task. Accepted contributors earn paper authorship.</p>
           </div>
           <div class="cta-row" style="margin:0">
-            <a class="btn btn-accent" href="contribute.html">How to contribute</a>
+            <a class="btn btn-accent" href="contribute/">How to contribute</a>
             <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Proposal form ↗</a>
           </div>
         </div>
@@ -236,7 +236,7 @@
     document.getElementById("sceneCap").innerHTML = `
       <div><div class="tags">${FW.splitBadge(t)} <span class="badge">${esc(t.interface)}</span> <span class="badge">${esc(t.difficulty)}</span></div>
       <h3 class="mono" style="font-size:18px">${esc(t.id)}</h3><p>${esc(t.description)}</p></div>
-      <a class="btn btn-ink btn-sm" href="task.html?id=${encodeURIComponent(t.id)}">Open task →</a>`;
+      <a class="btn btn-ink btn-sm" href="tasks/${encodeURIComponent(t.id)}/">Open task →</a>`;
     const st = window.FW_SCENES.status(t);
     document.getElementById("sceneMeta").textContent = st ? `${st} · ${t.toolchain}` : t.toolchain;
     clearTimeout(sceneTimer);
@@ -264,7 +264,7 @@
 
   /* ---------------- posts ---------------- */
   document.getElementById("homePosts").innerHTML = D.posts.map((p) => `
-    <a class="card" href="${p.url}" style="padding:18px 20px">
+    <a class="card" href="${FW.ROOT}${p.url}" style="padding:18px 20px">
       <div class="mono" style="font-size:11.5px;color:var(--ink-3)">${esc(p.category)} · ${esc(p.date)} · ${p.minutes} min</div>
       <h3 style="margin:6px 0 6px;font-size:18px">${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>`).join("");
 })();

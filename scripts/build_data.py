@@ -5,7 +5,8 @@ Usage:  python3 scripts/build_data.py
 
 Writes:
   assets/data/site-data.js   window.FW_DATA = {...}  (tasks, constraints, admission runs, PRs, people)
-  blog/<slug>.html           blog posts rendered from Markdown sources in the repo
+  tasks/<task-id>/index.html per-task detail pages for Clean URLs (/tasks/<task-id>/)
+  blog/<slug>/index.html     blog posts rendered from Markdown sources in the repo (/blog/<slug>/)
 
 Every value on the site that describes a task comes from this file. Nothing is typed by hand:
 task.toml -> metadata, tests/constraints.toml -> G/P/V constraints, admission.json -> control matrix.
@@ -14,6 +15,7 @@ Hand-maintained media (screenshots / recordings) lives separately in assets/data
 import html
 import json
 import re
+import shutil
 import sys
 import tomllib
 import urllib.request
@@ -228,6 +230,12 @@ def first_commit_date(path):
 def build_blog():
     posts = []
     tpl = (ROOT / "scripts" / "blog_template.html").read_text()
+    blog_root = ROOT / "blog"
+    blog_root.mkdir(exist_ok=True)
+    valid_slugs = {b["slug"] for b in BLOG_SOURCES}
+    for entry in blog_root.iterdir():
+        if entry.is_dir() and entry.name not in valid_slugs:
+            shutil.rmtree(entry)
     for b in BLOG_SOURCES:
         md = fetch(f"{RAW}/{b['source']}")
         md = re.sub(r"<!--.*?-->", "", md, flags=re.S).strip()
@@ -237,7 +245,7 @@ def build_blog():
         date = first_commit_date(b["source"])
         words = len(re.findall(r"\w+", body))
         post = {**b, "title": title, "date": date, "minutes": max(1, round(words / 230)),
-                "url": f"blog/{b['slug']}.html"}
+                "url": f"blog/{b['slug']}/"}
         body_html = md_to_html(body)
         headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         if len(headings) >= 2:
@@ -260,10 +268,28 @@ def build_blog():
                    .replace("{{WRAP_CLASS}}", wrap_cls)
                    .replace("{{TOC}}", toc_html)
                    .replace("{{BODY}}", body_html))
-        (ROOT / "blog").mkdir(exist_ok=True)
-        (ROOT / "blog" / f"{b['slug']}.html").write_text(page)
+        out_dir = blog_root / b["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(page)
         posts.append(post)
     return posts
+
+
+def build_task_pages(tasks):
+    tpl = (ROOT / "scripts" / "task_template.html").read_text()
+    tasks_root = ROOT / "tasks"
+    tasks_root.mkdir(exist_ok=True)
+    valid_ids = {t["id"] for t in tasks}
+    for entry in tasks_root.iterdir():
+        if entry.is_dir() and entry.name not in valid_ids:
+            shutil.rmtree(entry)
+    for t in tasks:
+        page = (tpl.replace("{{TASK_ID}}", html.escape(t["id"]))
+                   .replace("{{TITLE}}", html.escape(t["id"]))
+                   .replace("{{DESCRIPTION}}", html.escape(t.get("description", ""))))
+        out_dir = tasks_root / t["id"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(page)
 
 
 def main():
@@ -275,6 +301,7 @@ def main():
                 print(f"  ok  {base}/{name}")
             except Exception as e:
                 print(f"  skip {base}/{name}: {e}", file=sys.stderr)
+    build_task_pages(tasks)
     data = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": f"https://github.com/{REPO}",

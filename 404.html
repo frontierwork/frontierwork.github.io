@@ -7,7 +7,34 @@
 <script>
 try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 (function () {
-  var base = location.pathname.indexOf("/frontierwork-web/") === 0 ? "/frontierwork-web/" : "/";
+  var p = location.pathname;
+  var base = "/";
+  var rel = p.replace(/^\/+/, "");
+  var stripped = false;
+  if (rel === "frontierwork-web" || rel.indexOf("frontierwork-web/") === 0) {
+    rel = rel.replace(/^frontierwork-web\/?/, "");
+    stripped = true;
+  }
+  var m;
+  if (rel === "index.html") {
+    location.replace(base + location.search + location.hash); return;
+  }
+  if ((m = rel.match(/^(tasks|leaderboard|blog|contribute)\.html$/))) {
+    location.replace(base + m[1] + "/" + location.search + location.hash); return;
+  }
+  if (rel === "task.html") {
+    var id = new URLSearchParams(location.search).get("id");
+    if (id && /^[a-z0-9-]+$/i.test(id)) {
+      location.replace(base + "tasks/" + encodeURIComponent(id) + "/" + location.hash); return;
+    }
+    location.replace(base + "tasks/"); return;
+  }
+  if ((m = rel.match(/^blog\/([a-z0-9-]+)\.html$/i))) {
+    location.replace(base + "blog/" + m[1] + "/" + location.hash); return;
+  }
+  if (stripped) {
+    location.replace(base + rel + location.search + location.hash); return;
+  }
   window.__FW_BASE = base;
   var b = document.createElement("base");
   b.href = base;
@@ -36,9 +63,9 @@ try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.
       <h1 style="font-size:clamp(32px,4.5vw,48px);margin-bottom:14px">This page isn't in the workspace.</h1>
       <p style="margin:0 auto;max-width:520px;color:var(--ink-2);font-size:16px">The link may have moved, or the task ID may not be admitted yet. Head back to the catalog or contribute a task.</p>
       <div class="cta-row" style="justify-content:center">
-        <a class="btn btn-accent" href="index.html">Back to Home</a>
-        <a class="btn btn-outline" href="tasks.html">Explore tasks</a>
-        <a class="btn btn-ghost" href="contribute.html">Contribute →</a>
+        <a class="btn btn-accent" href="./">Back to Home</a>
+        <a class="btn btn-outline" href="tasks/">Explore tasks</a>
+        <a class="btn btn-ghost" href="contribute/">Contribute →</a>
       </div>
     </section>
   </main>

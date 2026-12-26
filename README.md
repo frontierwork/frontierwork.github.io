@@ -1,9 +1,9 @@
 # FrontierWork website
 
 Static multi-page website for [FrontierWork](https://github.com/frontierwork/frontierwork).
-Live preview (GitHub Pages): https://frontierwork.github.io/frontierwork-web/
+Live site (GitHub Pages): https://frontierwork.github.io/
 
-No build step is needed to view it locally; open `index.html` or serve the repository root:
+No build step is needed to view it locally; serve the repository root:
 
 ```bash
 python3 -m http.server 8765
@@ -11,13 +11,13 @@ python3 -m http.server 8765
 
 ## Pages
 
-| Page | File | Content |
-|---|---|---|
-| Home | `index.html` | Hero with a grader replay, dynamic task scenes, how grading works, coverage, blog, contribute call |
-| Tasks | `tasks.html`, `task.html?id=<task-id>` | Catalog with filters; per-task page with media slot, constraints, admission matrix, specs |
-| Leaderboard | `leaderboard.html` | Empty state until the data freeze. No model results are shown anywhere on the site |
-| Blog | `blog.html`, `blog/<slug>.html` | Posts rendered from Markdown files in the repo |
-| Contribute | `contribute.html` | Track B/A workflow, annotated task anatomy, credits, **people**, FAQ |
+| Page | URL | Source | Content |
+|---|---|---|---|
+| Home | `/` | `index.html` | Hero with a grader replay, dynamic task scenes, how grading works, coverage, blog, contribute call |
+| Tasks | `/tasks/`, `/tasks/<task-id>/` | `tasks/index.html`, `tasks/<task-id>/index.html` | Catalog with filters; generated per-task page with media slot, constraints, admission matrix, specs |
+| Leaderboard | `/leaderboard/` | `leaderboard/index.html` | Empty state until the data freeze. No model results are shown anywhere on the site |
+| Blog | `/blog/`, `/blog/<slug>/` | `blog/index.html`, `blog/<slug>/index.html` | Posts rendered from Markdown files in the repo |
+| Contribute | `/contribute/` | `contribute/index.html` | Track B/A workflow, annotated task anatomy, credits, **people**, FAQ |
 
 Planned post-freeze and media-dependent upgrades are tracked in [ROADMAP.md](ROADMAP.md).
 
