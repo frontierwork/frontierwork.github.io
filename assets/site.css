@@ -355,6 +355,12 @@ html[data-theme="dark"] .mx-cell.fail { background: #F43F5E; border: 1px solid r
 .person .name a { color: inherit; }
 .person .aff { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
 .person .h { font: 11.5px var(--font-mono); color: var(--ink-3); }
+.matrix-toggle { border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.matrix-toggle > summary { padding: 14px 18px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 14px; color: var(--ink); }
+.matrix-toggle > summary::-webkit-details-marker { display: none; }
+.matrix-toggle > summary::after { content: "+"; font: 18px var(--font-mono); color: var(--ink-3); transition: transform .16s; }
+.matrix-toggle[open] > summary::after { transform: rotate(45deg); color: var(--accent); }
+.matrix-toggle .matrix-wrap { border: none; border-top: 1px solid var(--hairline); border-radius: 0; }
 .faq { display: grid; gap: 8px; }
 .faq details { border: 1px solid var(--hairline); border-radius: var(--r-md); background: var(--sheet-bg); }
 .faq summary { padding: 16px 20px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; color: var(--ink); }

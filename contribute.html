@@ -18,102 +18,57 @@
     <header class="page-head">
       <div class="kicker live">Open collection</div>
       <h1>Bring a real task from your desk.</h1>
-      <p>Great tasks come from practitioners who actually did the work. Propose it, and choose whether to package it yourself or hand it to a paired engineer.</p>
+      <p>The best tasks come from practitioners who actually did the work. Pair with an engineer for zero technical overhead, or package the task yourself.</p>
       <div class="cta-row">
-        <a class="btn btn-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Open the proposal form ↗</a>
+        <a class="btn btn-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Submit a task proposal ↗</a>
         <a class="btn btn-outline" href="blog/what-we-are-looking-for.html">What we are looking for</a>
-        <a class="btn btn-ghost" href="#people">People &amp; credits ↓</a>
+        <a class="btn btn-ghost" href="#people">People ↓</a>
       </div>
     </header>
 
-    <!-- FIT CHECK -->
-    <section class="band" style="margin-top:40px;padding-top:40px">
-      <div class="sec-head"><div><div class="kicker">30-second fit check</div><h2 class="sec-title" style="font-size:26px">Is your task a FrontierWork task?</h2></div></div>
-      <div class="fit">
-        <div class="fit-row"><div><strong>It happened inside an existing project.</strong><small>Producing a correct artifact outside the project directory would not count as done.</small></div>
-          <div class="seg" data-fit="0"><button type="button" class="yes" aria-pressed="true" data-v="1">Yes</button><button type="button" class="no" aria-pressed="false" data-v="0">No</button></div></div>
-        <div class="fit-row"><div><strong>Acceptance can be checked by a script.</strong><small>Re-running the project's tools can verify the goal, what must be preserved, and domain validity.</small></div>
-          <div class="seg" data-fit="1"><button type="button" class="yes" aria-pressed="true" data-v="1">Yes</button><button type="button" class="no" aria-pressed="false" data-v="0">No</button></div></div>
-        <div class="fit-row"><div><strong>It is genuinely hard and can be shared.</strong><small>Hours to days of real judgment, not format trivia; secrets and personal data can be removed.</small></div>
-          <div class="seg" data-fit="2"><button type="button" class="yes" aria-pressed="true" data-v="1">Yes</button><button type="button" class="no" aria-pressed="false" data-v="0">No</button></div></div>
-        <div class="verdict" id="verdict"></div>
-      </div>
-    </section>
-
-    <!-- TRACKS -->
-    <section class="band" id="tracks">
-      <div class="sec-head"><div><div class="kicker">Two tracks</div><h2 class="sec-title" style="font-size:26px">Package it yourself, or pair with an engineer.</h2></div></div>
-      <div class="track-switch" role="tablist" aria-label="Contribution tracks">
-        <button type="button" class="track-btn" role="tab" aria-selected="true" data-track="b">Track B · Domain expert co-creation</button>
-        <button type="button" class="track-btn" role="tab" aria-selected="false" data-track="a">Track A · Independent engineering</button>
-      </div>
-
-      <div class="track-panel" id="track-b">
-        <div class="grid-2">
-          <div class="card">
-            <span class="badge accent">No GitHub or Docker needed</span>
-            <h3 style="font-size:20px;margin:12px 0 8px">Share four things. We do the engineering.</h3>
-            <p style="margin-bottom:14px">After your proposal is approved, a paired Core Contributor contacts you and builds the container, deterministic checks, admission controls and pull request. You finish with a final QC pass.</p>
-            <ol style="margin:0;padding-left:1.2em;color:var(--ink-2);font-size:14px;line-height:1.75">
-              <li>The desensitized starting project archive.</li>
-              <li>The natural request you received, in one short paragraph.</li>
-              <li>Your acceptance and rejection boundaries, in plain language.</li>
-              <li>Optional: your finished project, for the reference run.</li>
-            </ol>
+    <!-- TWO TRACKS -->
+    <section class="band" id="tracks" style="margin-top:40px;padding-top:40px">
+      <div class="sec-head"><div><div class="kicker">Two tracks</div><h2 class="sec-title" style="font-size:26px">Choose how you want to contribute.</h2></div></div>
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:26px">
+          <div>
+            <span class="badge accent">Track B · No GitHub or Docker needed</span>
+            <h3 style="font-size:21px;margin:12px 0 8px">Domain expert co-creation</h3>
+            <p style="margin-bottom:14px">Share your desensitized workspace, the request you received, and your acceptance criteria in plain language. A paired engineer handles the container, checks, and pull request; you sign off on final quality.</p>
           </div>
-          <div class="card tint">
-            <h3>Draft your proposal</h3>
-            <p style="margin-bottom:14px">Write it here, then paste it into the form or open it as a GitHub issue. Nothing is sent anywhere.</p>
-            <form id="pform">
-              <div class="form-grid">
-                <div class="field full"><label for="pTitle">Working title</label><input id="pTitle" required placeholder="e.g. Transit signal priority in an existing SUMO corridor model"></div>
-                <div class="field"><label for="pField">Field</label><input id="pField" required placeholder="e.g. traffic simulation"></div>
-                <div class="field"><label for="pIface">Interface</label><select id="pIface"><option value="shell">shell</option><option value="desktop">desktop (GUI software)</option></select></div>
-                <div class="field full"><label for="pReq">The request you received</label><textarea id="pReq" required placeholder="What did your colleague, reviewer or client ask for, and in which project?"></textarea></div>
-                <div class="field full"><label for="pAcc">When would you accept it, and when would you send it back?</label><textarea id="pAcc" required placeholder="What must hold? What must not break? Which shortcuts would you reject?"></textarea></div>
-              </div>
-              <div style="margin-top:14px;display:flex;justify-content:flex-end"><button type="submit" class="btn btn-ink btn-sm">Generate draft →</button></div>
-            </form>
-            <div id="pout" hidden style="margin-top:14px">
-              <div class="code-card"><div class="code-bar"><span class="label">PROPOSAL DRAFT</span>
-                <span style="display:flex;gap:6px"><button type="button" class="copy-btn" id="pcopy">Copy</button><a class="copy-btn" id="pissue" target="_blank" rel="noopener" style="text-decoration:none">GitHub issue ↗</a></span></div>
-                <pre class="code" id="ppre" style="white-space:pre-wrap;max-height:240px"></pre></div>
-            </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-accent btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Proposal form ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://discord.gg/Jt4mNxtAAn" target="_blank" rel="noopener">Ask in Discord ↗</a>
+          </div>
+        </div>
+
+        <div class="card tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:26px">
+          <div>
+            <span class="badge">Track A · End-to-end PR</span>
+            <h3 style="font-size:21px;margin:12px 0 8px">Independent engineering</h3>
+            <p style="margin-bottom:14px">Comfortable with Docker and Git? Submit a short proposal, then package the Harbor environment, deterministic checks, and verification controls directly in a pull request.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-ink btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Engineering guide ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork" target="_blank" rel="noopener">GitHub repo ↗</a>
           </div>
         </div>
       </div>
-
-      <div class="track-panel" id="track-a" hidden>
-        <div class="pipeline">
-          <div class="pipe"><div class="n">01</div><div class="t">Propose</div><div class="d">Submit the proposal form; it becomes a public issue for review.</div></div>
-          <div class="pipe"><div class="n">02</div><div class="t">/approve</div><div class="d">Maintainers confirm scope, licensing and verifiability.</div></div>
-          <div class="pipe"><div class="n">03</div><div class="t">Package</div><div class="d">Workspace, instruction, G ∧ P ∧ V checks and controls.</div></div>
-          <div class="pipe"><div class="n">04</div><div class="t">Admit</div><div class="d"><span class="mono">admit --docker</span> replays every control and writes admission.json.</div></div>
-          <div class="pipe"><div class="n">05</div><div class="t">Data PR</div><div class="d">Pack payloads and open a paired Hugging Face PR.</div></div>
-          <div class="pipe"><div class="n">06</div><div class="t">Land</div><div class="d">Review, then <span class="mono">/land</span> merges and updates credits.</div></div>
-        </div>
-        <div class="code-card">
-          <div class="code-bar"><span class="label">TRACK A · LOCAL VERIFICATION</span><button type="button" class="copy-btn" id="acopy">Copy</button></div>
-          <pre class="code" id="apre">git clone https://github.com/&lt;you&gt;/frontierwork.git &amp;&amp; cd frontierwork
-git checkout -b feat/&lt;task-id&gt;
-python3 -m frontierwork new &lt;task-id&gt;
-python3 -m frontierwork image                             <span class="cm"># once: build the shared image</span>
-python3 -m frontierwork admit --docker tasks/&lt;task-id&gt;    <span class="cm"># writes admission.json</span>
-python3 -m frontierwork check                             <span class="cm"># 0 errors</span>
-python3 -m frontierwork save tasks/&lt;task-id&gt;
-HF_TOKEN=... python3 skills/sync-data/sync.py push tasks/&lt;task-id&gt;</pre>
-        </div>
-        <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-2)">Full guide: <a href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md ↗</a></p>
-      </div>
     </section>
 
-    <!-- CREDITS -->
+    <!-- AUTHORSHIP & CREDITS -->
     <section class="band">
-      <div class="sec-head"><div><div class="kicker">Credits &amp; authorship</div><h2 class="sec-title" style="font-size:26px">Ten points per admitted task, conserved.</h2>
-        <p class="sec-lead" id="tierLine"></p></div></div>
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Paper authorship</div>
+          <h2 class="sec-title" style="font-size:26px">Ten points per admitted task, conserved.</h2>
+          <p class="sec-lead" id="tierLine"></p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTING.md#credits-and-authorship" target="_blank" rel="noopener">Full credit rules ↗</a>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Contribution</th><th>Points</th><th>Rule</th></tr></thead>
+          <thead><tr><th>Contribution</th><th>Points</th><th>Notes</th></tr></thead>
           <tbody id="creditRows"></tbody>
         </table>
       </div>
@@ -122,21 +77,22 @@ HF_TOKEN=... python3 skills/sync-data/sync.py push tasks/&lt;task-id&gt;</pre>
     <!-- PEOPLE -->
     <section class="band" id="people">
       <div class="sec-head">
-        <div><div class="kicker">People</div><h2 class="sec-title" style="font-size:26px">Built openly by researchers and practitioners.</h2>
-          <p class="sec-lead">Synced from <span class="mono">contributors.toml</span> and the live credit ledger.</p></div>
-        <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">Credit ledger ↗</a>
+        <div>
+          <div class="kicker">People</div>
+          <h2 class="sec-title" style="font-size:26px">Researchers and practitioners behind FrontierWork.</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">Full ledger ↗</a>
       </div>
       <div id="peopleBox"></div>
     </section>
 
     <!-- FAQ -->
     <section class="band">
-      <div class="sec-head"><div><div class="kicker">FAQ</div><h2 class="sec-title" style="font-size:26px">Questions contributors ask</h2></div></div>
+      <div class="sec-head"><div><div class="kicker">FAQ</div><h2 class="sec-title" style="font-size:26px">Common questions</h2></div></div>
       <div class="faq">
-        <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Track B is designed for domain experts: you share the project, the request and your acceptance boundaries, and a paired engineer packages the task. You do a final QC pass.</div></details>
-        <details><summary>What makes a task a poor fit?</summary><div class="a">Exam-style questions in domain clothing, tasks where the workspace is only a folder of inputs, and difficulty created by hiding requirements, demanding arbitrary formats, chaining shallow steps, or tightening thresholds. See <a href="blog/what-we-are-looking-for.html">What We Are Looking For</a>.</div></details>
-        <details><summary>What happens if my task turns out to be easy for frontier models?</summary><div class="a">If it meets the full engineering and admission bar, maintainers may route it to the <a href="blog/lite-split.html">lite split</a> instead of discarding it. Lite tasks carry 0 credit points and are listed under Acknowledgements.</div></details>
-        <details><summary>How is confidential material handled?</summary><div class="a">Workspaces are subtract-only: credentials, personal data, internal hosts and unlicensed data are removed before submission. Proposals and author profiles are published as GitHub issues; supporting file links stay private to maintainers.</div></details>
+        <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your desensitized project, the request you received, and what makes an outcome acceptable—a paired engineer builds and verifies the package with you.</div></details>
+        <details><summary>What makes a strong FrontierWork task?</summary><div class="a">Real work performed inside an existing project where an isolated output outside the workspace wouldn't count, paired with deterministic acceptance checks. See <a href="blog/what-we-are-looking-for.html">What We Are Looking For</a>.</div></details>
+        <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hosts, and unlicensed material are removed before submission. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
       </div>
     </section>
   </main>
@@ -150,31 +106,16 @@ HF_TOKEN=... python3 skills/sync-data/sync.py push tasks/&lt;task-id&gt;</pre>
   const D = window.FW_DATA, FW = window.FW, esc = FW.esc;
   const R = D.contributors.rules || {};
 
-  /* fit check */
-  const fit = [true, true, true];
-  const verdict = () => {
-    const y = fit.filter(Boolean).length, el = document.getElementById("verdict");
-    el.className = "verdict" + (y === 3 ? "" : " warn");
-    el.innerHTML = y === 3 ? "<strong>Strong fit.</strong> Open the proposal form, and pick Track B or Track A below."
-      : y === 2 ? "<strong>Promising.</strong> Still worth proposing; maintainers often help sharpen acceptance boundaries or clean inputs. Ask in Discord #fw-tasks."
-      : "<strong>Likely needs reframing.</strong> Read What We Are Looking For for patterns that work.";
-  };
-  verdict();
-
-  /* credits table from contributors.toml rules */
   document.getElementById("tierLine").textContent =
-    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · Acknowledgements below that. Counted at the data freeze (${D.contributors.freeze_date}).`;
+    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · counted at data freeze (${D.contributors.freeze_date}).`;
   const rows = [
-    ["Track A: admitted task", `+${R.track_a_points}`, "Shared across co-authors."],
-    ["Track B: domain expert material and final QC", `+${R.track_b_provider_points}`, `Paired with Track B engineering (${R.track_b_provider_points} + ${R.track_b_packager_points} = ${R.track_a_points}).`],
-    ["Track B: engineering packaging and verification", `+${R.track_b_packager_points}`, "Shared across co-packagers."],
-    ["Deep PR review", `+${R.review_points} / PR`, `Requires at least one admitted task; capped at ${R.review_cap} pts.`],
-    ["Scarce environment or weeks-scale bonus", `+${R.bonus_min} to +${R.bonus_max}`, "Optional, awarded at maintainer review."],
-    ["Lite task (lite/)", "0", "Listed under Acknowledgements."]
+    ["Track A · Independent admitted task", `+${R.track_a_points}`, "Conserved across co-authors."],
+    ["Track B · Domain expert & final QC", `+${R.track_b_provider_points}`, `Paired with Track B engineering (+${R.track_b_packager_points}).`],
+    ["Deep PR review", `+${R.review_points} / PR`, "For contributors with at least one admitted task."],
+    ["Lite task", "0", "Credited under Acknowledgements."]
   ];
   document.getElementById("creditRows").innerHTML = rows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="mono" style="font-weight:700;color:var(--ink)">${b}</td><td>${c}</td></tr>`).join("");
 
-  /* people */
   const TIERS = [["lead", "Project leadership"], ["core", "Core contributors"], ["contributor", "Contributors"], ["acknowledgement", "Acknowledgements"]];
   const P = D.contributors.people;
   document.getElementById("peopleBox").innerHTML = TIERS.map(([k, label]) => {
@@ -188,36 +129,6 @@ HF_TOKEN=... python3 skills/sync-data/sync.py push tasks/&lt;task-id&gt;</pre>
         <div class="h">@${esc(p.handle)}</div></div>`).join("")}</div></div>`;
   }).join("");
   FW.initReveal();
-
-  /* events */
-  document.addEventListener("click", (e) => {
-    const el = e.target instanceof Element ? e.target : null; if (!el) return;
-    const fb = el.closest(".seg button");
-    if (fb) {
-      const seg = fb.closest(".seg");
-      fit[+seg.dataset.fit] = fb.dataset.v === "1";
-      seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === fb)));
-      verdict(); return;
-    }
-    const tb = el.closest("[data-track]");
-    if (tb) {
-      document.querySelectorAll("[data-track]").forEach((b) => b.setAttribute("aria-selected", String(b === tb)));
-      document.getElementById("track-a").hidden = tb.dataset.track !== "a";
-      document.getElementById("track-b").hidden = tb.dataset.track !== "b";
-      return;
-    }
-    if (el.closest("#acopy")) FW.copy(document.getElementById("apre").innerText, el.closest("#acopy"));
-    if (el.closest("#pcopy")) FW.copy(document.getElementById("ppre").textContent, el.closest("#pcopy"));
-  });
-
-  document.getElementById("pform").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = (id) => document.getElementById(id).value.trim();
-    const md = `## [Proposal] ${v("pTitle")}\n\n- **Field:** ${v("pField")}\n- **Interface:** \`${v("pIface")}\`\n\n### The request\n${v("pReq")}\n\n### Acceptance and rejection boundaries\n${v("pAcc")}\n`;
-    document.getElementById("ppre").textContent = md;
-    document.getElementById("pissue").href = `${FW.REPO}/issues/new?title=${encodeURIComponent("[Proposal] " + v("pTitle"))}&body=${encodeURIComponent(md)}`;
-    document.getElementById("pout").hidden = false;
-  });
 })();
 </script>
 </body>

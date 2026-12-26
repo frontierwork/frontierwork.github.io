@@ -181,7 +181,7 @@
 
   const status = (t) => {
     const m = window.FW.media(t.id);
-    return m.video ? "workspace recording" : m.image ? "workspace screenshot" : "schematic · workspace recording coming soon";
+    return m.video ? "Workspace recording" : m.image ? "Workspace screenshot" : "";
   };
 
   window.FW_SCENES = { render, status, has: (id) => !!SCENES[id] };
