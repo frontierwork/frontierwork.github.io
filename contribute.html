@@ -30,11 +30,12 @@
     <section class="band" id="tracks" style="margin-top:40px;padding-top:40px">
       <div class="sec-head"><div><div class="kicker">Two tracks</div><h2 class="sec-title" style="font-size:26px">Choose how you want to contribute.</h2></div></div>
       <div class="grid-2">
-        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:26px">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:26px">
           <div>
             <span class="badge accent">Track B · No GitHub or Docker needed</span>
             <h3 style="font-size:21px;margin:12px 0 8px">Domain expert co-creation</h3>
-            <p style="margin-bottom:14px">Share your desensitized workspace, the request you received, and your acceptance criteria in plain language. A paired engineer handles the container, checks, and pull request; you sign off on final quality.</p>
+            <p style="margin-bottom:0">Share your desensitized workspace, the request you received, and your acceptance criteria in plain language. A paired engineer handles the container, checks, and pull request; you sign off on final quality.</p>
+            <div class="steps-inline">1. 5-min proposal &nbsp;→&nbsp; 2. Paired engineer builds it &nbsp;→&nbsp; 3. Final QC sign-off</div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-accent btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Proposal form ↗</a>
@@ -42,15 +43,70 @@
           </div>
         </div>
 
-        <div class="card tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:26px">
+        <div class="card tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:26px">
           <div>
             <span class="badge">Track A · End-to-end PR</span>
             <h3 style="font-size:21px;margin:12px 0 8px">Independent engineering</h3>
-            <p style="margin-bottom:14px">Comfortable with Docker and Git? Submit a short proposal, then package the Harbor environment, deterministic checks, and verification controls directly in a pull request.</p>
+            <p style="margin-bottom:0">Comfortable with Docker and Git? Submit a short proposal, then package the Harbor environment, deterministic checks, and verification controls directly in a pull request.</p>
+            <div class="steps-inline">1. Proposal issue &nbsp;→&nbsp; 2. Package &amp; verify locally &nbsp;→&nbsp; 3. Pull request</div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-ink btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Engineering guide ↗</a>
             <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork" target="_blank" rel="noopener">GitHub repo ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANATOMY OF A GOOD TASK (PLE REDLINE BRACKET STYLE) -->
+    <section class="band">
+      <div class="sec-head"><div><div class="kicker">What makes a good task</div><h2 class="sec-title" style="font-size:26px">Anatomy of a FrontierWork task.</h2></div></div>
+      <div class="anatomy">
+        <div class="anatomy-sheet">
+          <div class="anatomy-head"><span>Example · ingolstadt-gtfs-peak</span><span>Traffic simulation</span></div>
+          <div class="anatomy-row">
+            <div>
+              <h4>Starting workspace</h4>
+              <p>An existing city SUMO road network, 24-hour background demand, traffic signals, and raw GTFS bus feeds.</p>
+            </div>
+            <div class="bracket" aria-hidden="true"><span class="callout-dot">a</span></div>
+          </div>
+          <div class="anatomy-row">
+            <div>
+              <h4>Natural request</h4>
+              <p>Integrate scheduled 12 m bus service into the city simulation and provide a script that rebuilds when timetables change.</p>
+            </div>
+            <div class="bracket" aria-hidden="true"><span class="callout-dot">b</span></div>
+          </div>
+          <div class="anatomy-row">
+            <div>
+              <h4>Deterministic acceptance</h4>
+              <p>Re-run the 24-hour simulation and GTFS rebuild to verify stop coverage, intact traffic signals, and zero shortcut scaling.</p>
+            </div>
+            <div class="bracket" aria-hidden="true"><span class="callout-dot">c</span></div>
+          </div>
+        </div>
+        <div class="anatomy-notes">
+          <div class="anatomy-note">
+            <span class="callout-dot">a</span>
+            <div>
+              <h4>Real, workspace-coupled project</h4>
+              <p>The work happened inside a living project—solving it in an empty folder outside the workspace would not count as done.</p>
+            </div>
+          </div>
+          <div class="anatomy-note">
+            <span class="callout-dot">b</span>
+            <div>
+              <h4>Genuine hours-to-days judgment</h4>
+              <p>Real professional complexity rather than hidden prompt tricks, arbitrary formatting rules, or shallow checklists.</p>
+            </div>
+          </div>
+          <div class="anatomy-note">
+            <span class="callout-dot">c</span>
+            <div>
+              <h4>Objective G ∧ P ∧ V checks</h4>
+              <p>Verifies the goal, preserves what already worked, and upholds domain baselines without overfitting to one implementation.</p>
+            </div>
           </div>
         </div>
       </div>

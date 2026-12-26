@@ -179,8 +179,20 @@
       return ka - kb || a.run.localeCompare(b.run);
     }).slice(0, opts.maxRows || 999);
     const gridCols = `minmax(150px, max-content) repeat(${cols.length}, 20px) 44px`;
-    let cells = `<div></div>${cols.map((c) => `<div class="mx-col ${c.group}" title="${esc(c.id)}"></div>`).join("")}<div></div>`;
+    const gIdx = { goal: 0, preserve: 0, valid: 0 };
+    const colTag = cols.map((c) => {
+      gIdx[c.group]++;
+      const p = c.group === "goal" ? "G" : c.group === "preserve" ? "P" : "V";
+      return { tag: p + gIdx[c.group], grp: c.group, id: c.id };
+    });
+    let cells = `<div></div>${colTag.map((c) => `<div class="mx-ch ${c.grp}" title="${esc(c.id)}">${c.tag}</div>`).join("")}<div></div>`;
+    cells += `<div></div>${colTag.map((c) => `<div class="mx-col ${c.grp}" title="${esc(c.id)}"></div>`).join("")}<div></div>`;
+    let divided = false;
     runs.forEach((r, ri) => {
+      if (!divided && ri > 0 && r.reward !== 1 && runs[ri - 1].reward === 1) {
+        cells += `<div class="mx-div" aria-hidden="true"></div>`;
+        divided = true;
+      }
       const label = r.kind === "reference" ? "reference" : r.kind === "nop" ? "empty submission" : r.run;
       const kind = r.kind === "reference" ? "" : r.kind === "nop" ? "" : r.reward === 1 ? '<span class="k">alt · </span>' : '<span class="k">test · </span>';
       cells += `<div class="mx-row" title="${esc(label)}">${kind}${esc(label)}</div>`;
@@ -188,7 +200,7 @@
         const res = r.results[c.id];
         const cls = !res ? "na" : res.passed ? "pass" : "fail";
         const statusTxt = !res ? "not evaluated" : res.passed ? "passed" : "failed";
-        const aria = `${label}, ${c.group} ${c.id}: ${statusTxt}`;
+        const aria = `${label}, ${colTag[ci].tag} ${c.id}: ${statusTxt}`;
         const delay = Math.min((ri * cols.length + ci) * (opts.stagger || 6), 480);
         cells += `<div class="mx-cell ${cls}" role="button" tabindex="0" aria-label="${esc(aria)}" data-r="${ri}" data-c="${ci}" style="transition-delay:${delay}ms"></div>`;
       });

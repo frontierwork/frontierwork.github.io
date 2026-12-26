@@ -17,7 +17,9 @@ python3 -m http.server 8765
 | Tasks | `tasks.html`, `task.html?id=<task-id>` | Catalog with filters; per-task page with media slot, constraints, admission matrix, specs |
 | Leaderboard | `leaderboard.html` | Empty state until the data freeze. No model results are shown anywhere on the site |
 | Blog | `blog.html`, `blog/<slug>.html` | Posts rendered from Markdown files in the repo |
-| Contribute | `contribute.html` | Fit check, Track A/B, credits, **people**, FAQ |
+| Contribute | `contribute.html` | Track B/A workflow, annotated task anatomy, credits, **people**, FAQ |
+
+Planned post-freeze and media-dependent upgrades are tracked in [ROADMAP.md](ROADMAP.md).
 
 ## Data: never typed by hand
 

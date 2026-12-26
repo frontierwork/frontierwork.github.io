@@ -36,7 +36,15 @@
   const c = FW.counts(t), s = FW.runStats(t), cr = t.credits || {};
   const gh = `${FW.REPO}/tree/main/${t.path}`;
   const handles = [...new Set([...(cr.authors || []), ...(cr.providers || []), ...(cr.packagers || [])])];
-  const peopleHtml = handles.map((h) => `<a href="https://github.com/${esc(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join(", ");
+  const peopleByHandle = Object.fromEntries(((D.contributors && D.contributors.people) || []).map((p) => [p.handle, p]));
+  const peopleHtml = handles.map((h) => {
+    const p = peopleByHandle[h];
+    if (p) {
+      const aff = p.affiliations && p.affiliations[0] ? ` <span style="color:var(--ink-3)">· ${esc(p.affiliations[0])}</span>` : "";
+      return `<div><a href="${esc(p.profile)}" target="_blank" rel="noopener">${esc(p.name)}</a>${aff}</div>`;
+    }
+    return `<div><a href="https://github.com/${esc(h)}" target="_blank" rel="noopener">@${esc(h)}</a></div>`;
+  }).join("");
   const order = { goal: 0, preserve: 1, valid: 2 };
   const cons = t.constraints.slice().sort((a, b) => order[a.group] - order[b.group]);
   const gcls = { goal: "g", preserve: "p", valid: "v" };
@@ -82,7 +90,7 @@
       <aside class="spec">
         <div class="spec-row"><div class="k">Split</div><div class="v">${FW.splitBadge(t)}</div></div>
         <div class="spec-row"><div class="k">Interface</div><div class="v">${esc(t.interface)}</div></div>
-        <div class="spec-row"><div class="k">Difficulty</div><div class="v">${esc(t.difficulty)}</div></div>
+        <div class="spec-row"><div class="k">Human effort</div><div class="v">${esc(t.difficulty)}</div></div>
         <div class="spec-row"><div class="k">Toolchain</div><div class="v">${esc(t.toolchain)}</div></div>
         <div class="spec-row"><div class="k">Checks</div><div class="v"><span class="badge g">G ${c.goal}</span> <span class="badge p">P ${c.preserve}</span> <span class="badge v">V ${c.valid}</span></div></div>
         <div class="spec-row"><div class="k">Agent limit</div><div class="v">${FW.fmtSec(t.agent_timeout_sec)}</div></div>

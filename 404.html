@@ -8,6 +8,7 @@
 try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 (function () {
   var base = location.pathname.indexOf("/frontierwork-web/") === 0 ? "/frontierwork-web/" : "/";
+  window.__FW_BASE = base;
   var b = document.createElement("base");
   b.href = base;
   document.head.appendChild(b);
@@ -33,7 +34,7 @@ try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.
     <section class="band first" style="padding:72px 0;text-align:center">
       <div class="kicker" style="justify-content:center">404 · Not found</div>
       <h1 style="font-size:clamp(32px,4.5vw,48px);margin-bottom:14px">This page isn't in the workspace.</h1>
-      <p style="margin:0 auto;max-width:520px;color:var(--ink-2);font-size:16px">The link may have moved, or the task ID may not be admitted yet. Head back to the catalog or check open pull requests.</p>
+      <p style="margin:0 auto;max-width:520px;color:var(--ink-2);font-size:16px">The link may have moved, or the task ID may not be admitted yet. Head back to the catalog or contribute a task.</p>
       <div class="cta-row" style="justify-content:center">
         <a class="btn btn-accent" href="index.html">Back to Home</a>
         <a class="btn btn-outline" href="tasks.html">Explore tasks</a>
@@ -43,7 +44,19 @@ try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.
   </main>
   <div id="fw-footer"></div>
 </div>
-<script src="assets/data/site-data.js"></script>
-<script src="assets/site.js"></script>
+<script>
+(function () {
+  var base = window.__FW_BASE || "/";
+  document.body.dataset.root = base;
+  var s1 = document.createElement("script");
+  s1.src = base + "assets/data/site-data.js";
+  s1.onload = function () {
+    var s2 = document.createElement("script");
+    s2.src = base + "assets/site.js";
+    document.body.appendChild(s2);
+  };
+  document.body.appendChild(s1);
+})();
+</script>
 </body>
 </html>

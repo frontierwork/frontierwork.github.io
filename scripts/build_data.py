@@ -174,7 +174,7 @@ def md_to_html(md):
             i = j + 1; continue
         h = re.match(r"^(#{1,4})\s+(.*)", ln)
         if h:
-            flush(); lvl = len(h.group(1)) + 1
+            flush(); lvl = max(2, min(4, len(h.group(1))))
             text = h.group(2)
             anchor = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
             out.append(f'<h{lvl} id="{anchor}">{inline(text)}</h{lvl}>'); i += 1; continue
@@ -238,6 +238,18 @@ def build_blog():
         words = len(re.findall(r"\w+", body))
         post = {**b, "title": title, "date": date, "minutes": max(1, round(words / 230)),
                 "url": f"blog/{b['slug']}.html"}
+        body_html = md_to_html(body)
+        headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
+        if len(headings) >= 2:
+            toc_links = "".join(
+                f'<a href="#{aid}">{re.sub(r"<[^>]+>", "", label)}</a>'
+                for aid, label in headings
+            )
+            toc_html = f'<aside class="toc" aria-label="On this page"><div class="toc-title">Contents</div>{toc_links}</aside>'
+            wrap_cls = " has-toc"
+        else:
+            toc_html = ""
+            wrap_cls = ""
         page = (tpl.replace("{{TITLE}}", html.escape(title))
                    .replace("{{SUMMARY}}", html.escape(b["summary"]))
                    .replace("{{CATEGORY}}", html.escape(b["category"]))
@@ -245,7 +257,9 @@ def build_blog():
                    .replace("{{MINUTES}}", str(post["minutes"]))
                    .replace("{{SOURCE_URL}}", f"https://github.com/{REPO}/blob/main/{b['source']}")
                    .replace("{{SOURCE}}", b["source"])
-                   .replace("{{BODY}}", md_to_html(body)))
+                   .replace("{{WRAP_CLASS}}", wrap_cls)
+                   .replace("{{TOC}}", toc_html)
+                   .replace("{{BODY}}", body_html))
         (ROOT / "blog").mkdir(exist_ok=True)
         (ROOT / "blog" / f"{b['slug']}.html").write_text(page)
         posts.append(post)
