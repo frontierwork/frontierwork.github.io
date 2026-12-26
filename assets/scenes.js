@@ -114,27 +114,27 @@
     },
 
     "lighthermes-memory-refactor": (t) => svg(grid + beat(1, "existing agent runtime with scattered multi-tier memory") +
-      [[60,90],[60,170],[60,250],[200,130],[200,210]].map(([x,y],i)=>`<g class="fade-in" style="--d:${.2+i*.15}s"><rect x="${x}" y="${y}" width="110" height="46" rx="5" class="fl-surf" style="stroke:var(--ink-3);stroke-dasharray:4 3"/><text x="${x+55}" y="${y+28}" text-anchor="middle" class="tx sm">legacy tier ${i+1}</text></g>`).join("") +
+      [[60,90],[60,170],[60,250],[200,130],[200,210]].map(([x,y],i)=>`<g class="fade-in" style="--d:${i*.1}s"><rect x="${x}" y="${y}" width="110" height="46" rx="5" class="fl-surf" style="stroke:var(--ink-3);stroke-dasharray:4 3"/><text x="${x+55}" y="${y+28}" text-anchor="middle" class="tx sm">legacy tier ${i+1}</text></g>`).join("") +
       `${beat(2, "agent: one bounded tool loop + transactional SQLite / FTS5 memory")}
-      <path pathLength="1" class="sk acc draw" ${d(2.6)} d="M330 200 H420"/>
-      <g class="fade-in" ${d(2.8)}><circle cx="530" cy="190" r="80" class="fl-sheet" style="stroke:var(--accent);stroke-width:2"/>
+      <path pathLength="1" class="sk acc draw" ${d(1.1)} d="M330 200 H420"/>
+      <g class="fade-in" ${d(1.3)}><circle cx="530" cy="190" r="80" class="fl-sheet" style="stroke:var(--accent);stroke-width:2"/>
       <text x="530" y="150" text-anchor="middle" class="tx b acc">model</text><text x="600" y="230" text-anchor="middle" class="tx b acc">tool</text><text x="460" y="230" text-anchor="middle" class="tx b acc">observe</text></g>
-      <circle r="6" class="fl-acc"><animateMotion dur="3s" begin="3s" repeatCount="indefinite" path="M530 110 A80 80 0 1 1 529.9 110"/></circle>
-      <g class="fade-in" ${d(3.4)}><rect x="660" y="260" width="110" height="60" rx="6" class="fl-pass-soft" style="stroke:var(--pass);stroke-width:1.6"/><text x="715" y="286" text-anchor="middle" class="tx b pass">SQLite</text><text x="715" y="304" text-anchor="middle" class="tx sm">FTS5 · atomic</text></g>
-      <path pathLength="1" class="sk pass draw" ${d(3.6)} d="M590 245 L660 275"/>
-      <text x="60" y="330" class="tx sm fade-in" ${d(3.8)}>forgotten memories never resurrect · legacy migration is idempotent</text>
-      ${beat(3, "grader exercises sessions, scopes, forgetting and crashes", 344)}` + grader(t, 4.8), "Legacy memory tiers consolidated into one bounded loop with SQLite memory"),
+      <circle r="6" class="fl-acc"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M530 110 A80 80 0 1 1 529.9 110"/></circle>
+      <g class="fade-in" ${d(1.7)}><rect x="660" y="260" width="110" height="60" rx="6" class="fl-pass-soft" style="stroke:var(--pass);stroke-width:1.6"/><text x="715" y="286" text-anchor="middle" class="tx b pass">SQLite</text><text x="715" y="304" text-anchor="middle" class="tx sm">FTS5 · atomic</text></g>
+      <path pathLength="1" class="sk pass draw" ${d(1.9)} d="M590 245 L660 275"/>
+      <text x="60" y="330" class="tx sm fade-in" ${d(2.1)}>forgotten memories never resurrect · legacy migration is idempotent</text>
+      ${beat(3, "grader exercises sessions, scopes, forgetting and crashes", 344)}` + grader(t, 2.7), "Legacy memory tiers consolidated into one bounded loop with SQLite memory"),
 
     "active-inference-lacan-audit": (t) => {
       const curve = (k, cls, dl) => `<path pathLength="1" class="sk ${cls} draw" style="--d:${dl}s;stroke-width:2" d="M440 300 ${Array.from({length: 16}, (_, i) => `L${440 + i * 20} ${300 - (1 - Math.exp(-i / k)) * 170 + Math.sin(i * 1.3 + k) * 6}`).join(" ")}"/>`;
       return svg(grid + beat(1, "existing research repo — 49 archived scripts, figures and CSVs (byte-locked)") +
-        Array.from({length: 49}, (_, i) => `<rect x="${40 + (i % 7) * 46}" y="${60 + Math.floor(i / 7) * 38}" width="38" height="28" rx="3" class="fl-surf fade-in" style="stroke:var(--hairline-strong);--d:${.1 + i * .02}s"/>`).join("") +
-        `<text x="40" y="335" class="tx sm fade-in" ${d(1.2)}>SHA-256 unchanged</text>
+        Array.from({length: 49}, (_, i) => `<rect x="${40 + (i % 7) * 46}" y="${60 + Math.floor(i / 7) * 38}" width="38" height="28" rx="3" class="fl-surf fade-in" style="stroke:var(--hairline-strong);--d:${(i * .012).toFixed(3)}s"/>`).join("") +
+        `<text x="40" y="335" class="tx sm fade-in" ${d(.7)}>SHA-256 unchanged</text>
         ${beat(2, "agent adds a confirmatory audit: CRN limit, 6 update orders, entropy-matched smoothing")}
-        <path class="sk thin fade-in" ${d(2.5)} d="M430 310 H770 M440 320 V100"/>
-        ${curve(3, "acc", 2.7)}${curve(5, "pass", 3.0)}${curve(8, "warn", 3.3)}
-        <text x="770" y="96" text-anchor="end" class="tx sm fade-in" ${d(3.6)}>paired bootstrap CIs · sign-flip tests · Holm</text>
-        ${beat(3, "grader recomputes every metric from timeseries.npz on held-out seeds", 344)}` + grader(t, 4.8), "Locked baseline files and new confirmatory analysis curves");
+        <path class="sk thin fade-in" ${d(1.1)} d="M430 310 H770 M440 320 V100"/>
+        ${curve(3, "acc", 1.25)}${curve(5, "pass", 1.5)}${curve(8, "warn", 1.75)}
+        <text x="770" y="96" text-anchor="end" class="tx sm fade-in" ${d(2.0)}>paired bootstrap CIs · sign-flip tests · Holm</text>
+        ${beat(3, "grader recomputes every metric from timeseries.npz on held-out seeds", 344)}` + grader(t, 2.7), "Locked baseline files and new confirmatory analysis curves");
     },
 
     "vibclean-hum": (t) => {
@@ -145,24 +145,24 @@
         return `<rect x="${x}" y="${y - h}" width="8" height="${h}" rx="1" class="${f === 50 ? "fl-fail" : f === 120 ? "fl-pass" : "fl-ink3"}" style="opacity:${f === 50 || f === 120 ? 1 : .45}"/>`;
       }).join("");
       return svg(grid + beat(1, "existing vibration-cleaning package — 50 Hz mains hum in the signal") +
-        `<text x="740" y="80" text-anchor="end" class="tx sm fade-in" ${d(.3)}>before</text><g class="fade-in" ${d(.3)}>${spec(172, true)}</g>
+        `<text x="740" y="80" text-anchor="end" class="tx sm fade-in" ${d(.15)}>before</text><g class="fade-in" ${d(.15)}>${spec(172, true)}</g>
         ${beat(2, "agent removes the hum")}
-        <text x="740" y="214" text-anchor="end" class="tx sm fade-in" ${d(2.6)}>after</text><g class="fade-in" ${d(2.6)}>${spec(318, false)}</g>
-        <text x="60" y="190" class="tx sm fail fade-in" ${d(1)}>50 Hz hum</text>
-        <text x="60" y="214" class="tx sm pass fade-in" ${d(3.2)}>50 Hz removed · 120 Hz bearing line kept · other bands intact</text>
-        ${beat(3, "grader checks hum, bearing line, other bands, CLI and existing tests", 344)}` + grader(t, 4.8), "Spectrum before and after hum removal");
+        <text x="740" y="214" text-anchor="end" class="tx sm fade-in" ${d(1.2)}>after</text><g class="fade-in" ${d(1.2)}>${spec(318, false)}</g>
+        <text x="60" y="190" class="tx sm fail fade-in" ${d(.45)}>50 Hz hum</text>
+        <text x="60" y="214" class="tx sm pass fade-in" ${d(1.6)}>50 Hz removed · 120 Hz bearing line kept · other bands intact</text>
+        ${beat(3, "grader checks hum, bearing line, other bands, CLI and existing tests", 344)}` + grader(t, 2.7), "Spectrum before and after hum removal");
     }
   };
 
   function generic(t) {
     const c = t.constraints;
     return svg(grid + beat(1, `existing project — ${window.FW.esc(t.field)}`) +
-      `<g class="fade-in" ${d(.2)}><rect x="40" y="70" width="300" height="250" rx="8" class="fl-surf" style="stroke:var(--hairline-strong)"/>
+      `<g class="fade-in" ${d(0)}><rect x="40" y="70" width="300" height="250" rx="8" class="fl-surf" style="stroke:var(--hairline-strong)"/>
       ${Array.from({length: 8}, (_, i) => `<rect x="62" y="${94 + i * 26}" width="${120 + (i * 37) % 130}" height="10" rx="3" class="fl-ink3" style="opacity:.35"/>`).join("")}</g>
       ${beat(2, "agent advances the project in place")}
-      <path pathLength="1" class="sk acc draw" ${d(2.6)} d="M340 195 H430"/>
-      ${c.slice(0, 9).map((x, i) => `<g class="fade-in" style="--d:${2.8 + i * .18}s"><rect x="440" y="${70 + i * 28}" width="320" height="22" rx="4" class="fl-sheet" style="stroke:var(--hairline)"/><circle cx="454" cy="${81 + i * 28}" r="5" class="${x.group === "goal" ? "fl-acc" : x.group === "preserve" ? "fl-pass" : "fl-warn"}"/><text x="468" y="${85 + i * 28}" class="tx sm">${window.FW.esc(x.id)}</text></g>`).join("")}
-      ${beat(3, "grader checks every constraint through the project's own entrypoints", 344)}` + grader(t, 4.8), `Schematic of ${t.id}`);
+      <path pathLength="1" class="sk acc draw" ${d(1.1)} d="M340 195 H430"/>
+      ${c.slice(0, 9).map((x, i) => `<g class="fade-in" style="--d:${(1.25 + i * .1).toFixed(2)}s"><rect x="440" y="${70 + i * 28}" width="320" height="22" rx="4" class="fl-sheet" style="stroke:var(--hairline)"/><circle cx="454" cy="${81 + i * 28}" r="5" class="${x.group === "goal" ? "fl-acc" : x.group === "preserve" ? "fl-pass" : "fl-warn"}"/><text x="468" y="${85 + i * 28}" class="tx sm">${window.FW.esc(x.id)}</text></g>`).join("")}
+      ${beat(3, "grader checks every constraint through the project's own entrypoints", 344)}` + grader(t, 2.7), `Schematic of ${t.id}`);
   }
 
   /* render the scene into `el`: registered media wins, otherwise the animated schematic */

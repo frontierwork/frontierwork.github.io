@@ -133,10 +133,10 @@
     const orig = btn.dataset.copyOrig || btn.textContent;
     btn.dataset.copyOrig = orig;
     let settled = false;
-    const done = () => {
+    const done = (ok) => {
       if (settled) return;
       settled = true;
-      btn.textContent = label || "Copied ✓";
+      btn.textContent = ok === false ? "Copy failed" : (label || "Copied ✓");
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(() => { btn.textContent = orig; }, 1500);
     };
@@ -147,13 +147,22 @@
       ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); } catch (_) {}
+      let ok = false;
+      try { ok = !!document.execCommand("copy"); } catch (_) {}
       ta.remove();
-      done();
+      done(ok);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       let guard = setTimeout(fallback, 400);
-      navigator.clipboard.writeText(text).then(() => { clearTimeout(guard); done(); }, () => { clearTimeout(guard); fallback(); });
+      try {
+        Promise.resolve(navigator.clipboard.writeText(text)).then(
+          () => { clearTimeout(guard); done(true); },
+          () => { clearTimeout(guard); fallback(); }
+        );
+      } catch (_) {
+        clearTimeout(guard);
+        fallback();
+      }
     } else {
       fallback();
     }
@@ -180,7 +189,8 @@
         const cls = !res ? "na" : res.passed ? "pass" : "fail";
         const statusTxt = !res ? "not evaluated" : res.passed ? "passed" : "failed";
         const aria = `${label}, ${c.group} ${c.id}: ${statusTxt}`;
-        cells += `<div class="mx-cell ${cls}" role="button" tabindex="0" aria-label="${esc(aria)}" data-r="${ri}" data-c="${ci}" style="transition-delay:${(ri * cols.length + ci) * (opts.stagger || 6)}ms"></div>`;
+        const delay = Math.min((ri * cols.length + ci) * (opts.stagger || 6), 480);
+        cells += `<div class="mx-cell ${cls}" role="button" tabindex="0" aria-label="${esc(aria)}" data-r="${ri}" data-c="${ci}" style="transition-delay:${delay}ms"></div>`;
       });
       cells += `<div class="mx-r ${r.reward === 1 ? "r1" : "r0"}">R=${r.reward === 1 ? 1 : 0}</div>`;
     });

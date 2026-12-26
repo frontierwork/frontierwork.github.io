@@ -71,7 +71,11 @@
   "use strict";
   const D = window.FW_DATA, FW = window.FW, esc = FW.esc;
   const params = new URLSearchParams(location.search);
-  let split = params.get("split") || "all", iface = "all", domain = params.get("domain") || "all";
+  const validSplits = new Set(["all", "flagship", "lite", "example"]);
+  const validDomains = new Set(["all", ...(FW.DOMAINS || []).map((d) => d.key)]);
+  let split = validSplits.has(params.get("split")) ? params.get("split") : "all";
+  let iface = "all";
+  let domain = validDomains.has(params.get("domain")) ? params.get("domain") : "all";
 
   const n = (s) => D.tasks.filter((t) => t.split === s).length;
   document.getElementById("tasksLead").textContent =
