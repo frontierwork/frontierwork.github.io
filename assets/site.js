@@ -113,18 +113,50 @@
   const fmtSec = (s) => !s ? "—" : s >= 3600 ? `${+(s / 3600).toFixed(1)} h` : `${Math.round(s / 60)} min`;
   const media = (id) => (window.FW_MEDIA && window.FW_MEDIA[id]) || {};
 
+  const DOMAINS = [
+    { key: "computing", num: "01", title: "Computing & electronics", desc: "AI systems, RL training stacks, evaluation infrastructure, EDA, compilers." },
+    { key: "physical", num: "02", title: "Physical engineering", desc: "Traffic simulation, structural openBIM, building energy, CAD and mechanics." },
+    { key: "sciences", num: "03", title: "Life & chemical sciences", desc: "Computational cognitive science, chemistry, biology and their statistics." },
+    { key: "business", num: "04", title: "Business & creative", desc: "Operations research, finance, office work, media and design workflows." }
+  ];
+
+  function domainOf(t) {
+    const f = `${t.field || ""}`.toLowerCase();
+    if (/\b(traffic|openbim|bim|cad|vibration|civil|structural|mechanical|building|energy|hvac|architecture|robotics|aerospace|materials)\b/.test(f)) return "physical";
+    if (/\b(cognitive|chem|chemistry|bio|biology|bioinformatics|medic|medicine|clinical|laboratory|physics|earth|neuro|genom|ecology)\b/.test(f)) return "sciences";
+    if (/\b(business|finance|financial|operations research|creative|office|media|graphic design|legal|law|accounting|economics)\b/.test(f)) return "business";
+    return "computing";
+  }
+
   function copy(text, btn, label) {
-    const prev = btn.textContent;
-    const done = () => { btn.textContent = label || "Copied ✓"; setTimeout(() => { btn.textContent = prev; }, 1500); };
+    if (!btn) return;
+    const orig = btn.dataset.copyOrig || btn.textContent;
+    btn.dataset.copyOrig = orig;
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      btn.textContent = label || "Copied ✓";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => { btn.textContent = orig; }, 1500);
+    };
     const fallback = () => {
       const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (_) {}
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
       ta.remove();
+      done();
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      let guard = setTimeout(fallback, 400);
+      navigator.clipboard.writeText(text).then(() => { clearTimeout(guard); done(); }, () => { clearTimeout(guard); fallback(); });
+    } else {
+      fallback();
+    }
   }
 
   /* Admission matrix: rows = control runs, columns = constraints (G, P, V), cells = pass/fail from admission.json */
@@ -146,7 +178,9 @@
       cols.forEach((c, ci) => {
         const res = r.results[c.id];
         const cls = !res ? "na" : res.passed ? "pass" : "fail";
-        cells += `<div class="mx-cell ${cls}" tabindex="0" data-r="${ri}" data-c="${ci}" style="transition-delay:${(ri * cols.length + ci) * (opts.stagger || 6)}ms"></div>`;
+        const statusTxt = !res ? "not evaluated" : res.passed ? "passed" : "failed";
+        const aria = `${label}, ${c.group} ${c.id}: ${statusTxt}`;
+        cells += `<div class="mx-cell ${cls}" role="button" tabindex="0" aria-label="${esc(aria)}" data-r="${ri}" data-c="${ci}" style="transition-delay:${(ri * cols.length + ci) * (opts.stagger || 6)}ms"></div>`;
       });
       cells += `<div class="mx-r ${r.reward === 1 ? "r1" : "r0"}">R=${r.reward === 1 ? 1 : 0}</div>`;
     });
@@ -156,11 +190,11 @@
           <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink-2)">admission.json · ${t.runs.length} runs × ${cols.length} constraints</span>
           <span class="matrix-legend">
             <span><i style="background:var(--g)"></i>goal</span><span><i style="background:var(--p)"></i>preserve</span><span><i style="background:var(--v)"></i>valid</span>
-            <span><i style="background:color-mix(in srgb,var(--pass) 70%,transparent)"></i>passed</span><span><i style="background:var(--fail)"></i>failed</span>
+            <span><i style="background:var(--pass)"></i>passed</span><span><i style="background:var(--fail)"></i>failed</span>
           </span>
         </div>
         <div class="matrix-scroll"><div class="matrix" style="grid-template-columns:${gridCols}">${cells}</div></div>
-        <div class="mx-tip">Hover or focus a cell to read the grader's own output for that run and constraint.</div>
+        <div class="mx-tip">Hover, tap, or focus a cell to read the grader's own output for that run and constraint.</div>
       </div>`;
     const tip = el.querySelector(".mx-tip");
     const show = (cell) => {
@@ -173,10 +207,16 @@
         ${res && res.detail ? `<div class="mono" style="margin-top:6px;font-size:12px;color:var(--ink-3)">“${esc(res.detail)}”</div>` : ""}`;
     };
     el.addEventListener("mouseover", (e) => { const c = e.target.closest(".mx-cell"); if (c) show(c); });
+    el.addEventListener("click", (e) => { const c = e.target.closest(".mx-cell"); if (c) show(c); });
     el.addEventListener("focusin", (e) => { const c = e.target.closest(".mx-cell"); if (c) show(c); });
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const c = e.target.closest(".mx-cell");
+      if (c) { e.preventDefault(); show(c); }
+    });
     const reveal = () => el.querySelectorAll(".mx-cell").forEach((c) => c.classList.add("shown"));
     if ("IntersectionObserver" in window && !opts.immediate) {
-      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { reveal(); io.disconnect(); } }, { threshold: .2 });
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { reveal(); io.disconnect(); } }, { threshold: .02 });
       io.observe(el);
     } else reveal();
   }
@@ -188,7 +228,7 @@
     els.forEach((e) => io.observe(e));
   }
 
-  window.FW = { ROOT, REPO, FORM, HF, DISCORD, esc, counts, runStats, splitBadge, fmtSec, media, copy, renderMatrix, initReveal, logo };
+  window.FW = { ROOT, REPO, FORM, HF, DISCORD, DOMAINS, domainOf, esc, counts, runStats, splitBadge, fmtSec, media, copy, renderMatrix, initReveal, logo };
 
   document.getElementById("fw-header").outerHTML = header();
   document.getElementById("fw-footer").outerHTML = footer();

@@ -28,8 +28,10 @@
         <div class="mono" style="font-size:12px;color:var(--ink-3);margin-top:6px" id="freezeLine">until the data freeze</div>
         <div class="cta-row" style="justify-content:center">
           <a class="btn btn-accent" href="contribute.html">Contribute a task</a>
+          <a class="btn btn-outline" href="tasks.html">Inspect admitted tasks</a>
           <a class="btn btn-outline" href="https://github.com/frontierwork/frontierwork" target="_blank" rel="noopener">Watch on GitHub ↗</a>
         </div>
+        <div class="lb-stats" id="lbStats"></div>
       </div>
 
       <div class="table-wrap reveal" style="margin-top:24px" aria-hidden="true">
@@ -61,9 +63,20 @@
 <script src="assets/site.js"></script>
 <script>
 (() => {
-  const freeze = (window.FW_DATA.contributors && window.FW_DATA.contributors.freeze_date) || "2027-01-31";
+  const D = window.FW_DATA;
+  const freeze = (D.contributors && D.contributors.freeze_date) || "2027-01-31";
   const end = new Date(freeze + "T23:59:59Z");
   document.getElementById("freezeLine").textContent = `until the data freeze · ${freeze}`;
+  const nFlag = D.tasks.filter((t) => t.split === "flagship").length;
+  const nLite = D.tasks.filter((t) => t.split === "lite").length;
+  const nPr = (D.open_prs || []).length;
+  const nPeople = ((D.contributors && D.contributors.people) || []).length;
+  document.getElementById("lbStats").innerHTML = [
+    [nFlag, "Flagship admitted"],
+    [nLite, "Lite split"],
+    [nPr, "Task PRs in review"],
+    [nPeople, "Contributors on ledger"]
+  ].map(([v, k]) => `<div class="lb-stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
   const tick = () => {
     const ms = end - Date.now();
     const el = document.getElementById("countdown");

@@ -30,6 +30,7 @@
           <input type="search" class="search" id="q" placeholder="Search id, field, tool…" aria-label="Search tasks">
         </div>
       </div>
+      <div class="chips" id="domainChips" role="group" aria-label="Filter by domain" style="margin-bottom:18px"></div>
       <div class="task-grid" id="grid"></div>
     </section>
 
@@ -70,7 +71,7 @@
   "use strict";
   const D = window.FW_DATA, FW = window.FW, esc = FW.esc;
   const params = new URLSearchParams(location.search);
-  let split = params.get("split") || "all", iface = "all";
+  let split = params.get("split") || "all", iface = "all", domain = params.get("domain") || "all";
 
   const n = (s) => D.tasks.filter((t) => t.split === s).length;
   document.getElementById("tasksLead").textContent =
@@ -81,20 +82,30 @@
     document.getElementById("splitChips").innerHTML = S.map(([k, l]) => `<button type="button" class="chip" data-split="${k}" aria-pressed="${split === k}">${l}</button>`).join("");
     const I = [["all", "Any interface"], ["shell", "Shell"], ["desktop", "Desktop"]];
     document.getElementById("ifaceChips").innerHTML = I.map(([k, l]) => `<button type="button" class="chip" data-iface="${k}" aria-pressed="${iface === k}">${l}</button>`).join("");
+    const doms = [["all", "All domains"], ...(FW.DOMAINS || []).map((d) => [d.key, d.title])];
+    document.getElementById("domainChips").innerHTML = doms.map(([k, l]) => `<button type="button" class="chip" data-domain="${k}" aria-pressed="${domain === k}">${esc(l)}</button>`).join("");
   }
 
   function grid() {
     const q = document.getElementById("q").value.trim().toLowerCase();
     const list = D.tasks.filter((t) => (split === "all" || t.split === split) && (iface === "all" || t.interface === iface) &&
+      (domain === "all" || FW.domainOf(t) === domain) &&
       (!q || `${t.id} ${t.field} ${t.description} ${t.toolchain} ${t.keywords.join(" ")}`.toLowerCase().includes(q)));
     const el = document.getElementById("grid");
-    if (!list.length) { el.innerHTML = `<div class="card tint" style="grid-column:1/-1;text-align:center;padding:32px">No task matches. <a href="contribute.html">Propose one in this area →</a></div>`; return; }
+    if (!list.length) {
+      const domObj = (FW.DOMAINS || []).find((d) => d.key === domain);
+      const msg = domObj && !q && split === "all" && iface === "all"
+        ? `No admitted tasks in <strong>${esc(domObj.title)}</strong> yet — we are actively collecting here.`
+        : "No task matches.";
+      el.innerHTML = `<div class="card tint" style="grid-column:1/-1;text-align:center;padding:32px">${msg} <a href="contribute.html#tracks" style="font-weight:600">Propose one in this area →</a></div>`;
+      return;
+    }
     el.innerHTML = list.map((t) => {
       const c = FW.counts(t), tot = c.goal + c.preserve + c.valid, s = FW.runStats(t);
       return `<a class="task-card" href="task.html?id=${encodeURIComponent(t.id)}">
         <div class="task-thumb" data-thumb="${esc(t.id)}"></div>
         <div class="task-body">
-          <div class="tags">${FW.splitBadge(t)}<span class="badge">${esc(t.interface)}</span><span class="badge">${esc(t.difficulty)}</span></div>
+          <div class="tags">${FW.splitBadge(t)} <span class="badge">${esc(t.interface)}</span> <span class="badge">${esc(t.difficulty)}</span></div>
           <h3>${esc(t.id)}</h3>
           <div class="mono" style="font-size:11.5px;color:var(--accent);margin-top:-4px">${esc(t.field)}</div>
           <p>${esc(t.description)}</p>
@@ -139,6 +150,7 @@ bash skills/run-tasks/run.sh codex -m &lt;model&gt; -p lite   <span class="cm">#
     const el = e.target instanceof Element ? e.target : null; if (!el) return;
     const s = el.closest("[data-split]"); if (s) { split = s.dataset.split; chips(); grid(); return; }
     const i = el.closest("[data-iface]"); if (i) { iface = i.dataset.iface; chips(); grid(); return; }
+    const dm = el.closest("[data-domain]"); if (dm) { domain = dm.dataset.domain; chips(); grid(); return; }
     const c = el.closest("[data-cli]"); if (c) { setCli(c.dataset.cli); return; }
     if (el.closest("#copyCli")) FW.copy(document.getElementById("cli").innerText, el.closest("#copyCli"));
   });

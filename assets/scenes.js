@@ -21,18 +21,18 @@
     const sq = Math.max(4, step - 4);
     let x = 110;
     groups.forEach(([g, k, n, cls], gi) => {
-      out += `<g class="fade-in" ${d(start + 0.3 + gi * 0.5)}><text x="${x}" y="381" class="tx b ${cls}">${k} · ${g}</text>`;
+      out += `<g class="fade-in" ${d(start + 0.15 + gi * 0.25)}><text x="${x}" y="381" class="tx b ${cls}">${k} · ${g}</text>`;
       for (let i = 0; i < n; i++) {
-        out += `<rect x="${x + LABEL + i * step}" y="369" width="${sq}" height="15" rx="2" class="${cls === "acc" ? "fl-acc" : cls === "pass" ? "fl-pass" : "fl-warn"} fade-in" ${d(start + 0.5 + gi * 0.5 + i * 0.05)}/>`;
+        out += `<rect x="${x + LABEL + i * step}" y="369" width="${sq}" height="15" rx="2" class="${cls === "acc" ? "fl-acc" : cls === "pass" ? "fl-pass" : "fl-warn"} fade-in" ${d(start + 0.25 + gi * 0.25 + i * 0.04)}/>`;
       }
       out += `</g>`;
       x += LABEL + n * step + GAP;
     });
-    out += `<text x="760" y="382" text-anchor="end" class="tx b pass fade-in" ${d(start + 2.4)}>all hold → R = 1</text>`;
+    out += `<text x="760" y="382" text-anchor="end" class="tx b pass fade-in" ${d(start + 1.2)}>all hold → R = 1</text>`;
     return out;
   }
   const grid = `<defs><pattern id="g20" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" style="stroke:var(--hairline);stroke-width:.6;opacity:.7"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#g20)"/>`;
-  const beat = (n, label, y) => `<text x="40" y="${y || (n === 1 ? 26 : n === 2 ? 46 : 344)}" class="tx sm b acc fade-in" ${d(n === 1 ? 0 : n === 2 ? 2.4 : 4.6)}>${n} · ${label}</text>`;
+  const beat = (n, label, y) => `<text x="40" y="${y || (n === 1 ? 26 : n === 2 ? 46 : 344)}" class="tx sm b acc fade-in" ${d(n === 1 ? 0 : n === 2 ? 1.1 : 2.5)}>${n} · ${label}</text>`;
 
   const SCENES = {
     "ingolstadt-gtfs-peak": (t) => {
@@ -46,12 +46,12 @@
         </g>
         ${[0,1,2,3,4,5].map(i=>`<circle r="3.2" class="fl-ink3"><animateMotion dur="${6+i}s" repeatCount="indefinite" begin="${i*.7}s" path="${i%2?"M40 150 H760":"M40 250 H760"}"/></circle>`).join("")}
         ${beat(2, "agent integrates GTFS bus service + rebuild.sh")}
-        <path pathLength="1" class="sk acc draw" style="--d:2.6s;stroke-width:3" d="${route}"/>
-        ${[[110,150],[260,150],[330,200],[450,250],[560,190],[650,120]].map(([x,y],i)=>`<rect x="${x-7}" y="${y-5}" width="14" height="10" rx="2" class="fl-acc fade-in" style="--d:${3+i*.12}s"/>`).join("")}
-        ${[0,1,2].map(i=>`<g class="fade-in" ${d(3.6)}><rect x="-9" y="-5" width="18" height="10" rx="2.5" class="fl-acc"/><animateMotion dur="9s" begin="${3.6+i*3}s" repeatCount="indefinite" path="${route}" rotate="auto"/></g>`).join("")}
-        <text x="760" y="104" text-anchor="end" class="tx sm fade-in" ${d(3.4)}>429 stops · 1,882 service segments · 28,055 stop events</text>
-        <text x="760" y="88" text-anchor="end" class="tx sm fade-in" ${d(3.2)}>simulation/24h_sim.sumocfg · 0.25 s step</text>
-        ${beat(3, "grader rebuilds from raw GTFS, replays the all-day model", 344)}` + grader(t, 4.8), "SUMO city network with a bus route being integrated");
+        <path pathLength="1" class="sk acc draw" style="--d:1.1s;stroke-width:3" d="${route}"/>
+        ${[[110,150],[260,150],[330,200],[450,250],[560,190],[650,120]].map(([x,y],i)=>`<rect x="${x-7}" y="${y-5}" width="14" height="10" rx="2" class="fl-acc fade-in" style="--d:${1.4+i*.1}s"/>`).join("")}
+        ${[0,1,2].map(i=>`<g class="fade-in" ${d(1.8)}><rect x="-9" y="-5" width="18" height="10" rx="2.5" class="fl-acc"/><animateMotion dur="9s" begin="${1.8+i*3}s" repeatCount="indefinite" path="${route}" rotate="auto"/></g>`).join("")}
+        <text x="760" y="104" text-anchor="end" class="tx sm fade-in" ${d(1.6)}>429 stops · 1,882 service segments · 28,055 stop events</text>
+        <text x="760" y="88" text-anchor="end" class="tx sm fade-in" ${d(1.4)}>simulation/24h_sim.sumocfg · 0.25 s step</text>
+        ${beat(3, "grader rebuilds from raw GTFS, replays the all-day model", 344)}` + grader(t, 2.7), "SUMO city network with a bus route being integrated");
     },
 
     "openingdesign-bonsai-aperture-framing": (t) => {
@@ -60,16 +60,16 @@
       const header = (x, dl) => `<g class="drop-in" ${d(dl)}><rect x="${x-14}" y="118" width="198" height="32" class="fl-soft" style="stroke:var(--accent);stroke-width:2"/><line x1="${x-14}" y1="128.6" x2="${x+184}" y2="128.6" style="stroke:var(--accent);opacity:.5"/><line x1="${x-14}" y1="139.3" x2="${x+184}" y2="139.3" style="stroke:var(--accent);opacity:.5"/></g>`;
       const jacks = (x, dl) => `<g class="drop-in" ${d(dl)}><rect x="${x-14}" y="150" width="14" height="170" class="fl-pass-soft" style="stroke:var(--pass);stroke-width:1.6"/><rect x="${x+170}" y="150" width="14" height="170" class="fl-pass-soft" style="stroke:var(--pass);stroke-width:1.6"/></g>`;
       return svg(grid + beat(1, "native Blender/Bonsai IFC4 renovation model — exterior wall with two apertures") +
-        `<g class="fade-in" ${d(.1)}>${wall}</g>${open(130)}${open(500)}
-        <text x="215" y="240" text-anchor="middle" class="tx fade-in" ${d(1)}>opening void</text><text x="585" y="240" text-anchor="middle" class="tx fade-in" ${d(1)}>opening void</text>
+        `<g class="fade-in" ${d(0)}>${wall}</g>${open(130)}${open(500)}
+        <text x="215" y="240" text-anchor="middle" class="tx fade-in" ${d(.4)}>opening void</text><text x="585" y="240" text-anchor="middle" class="tx fade-in" ${d(.4)}>opening void</text>
         ${beat(2, "agent authors engineered framing from the NDS 2018 report")}
-        ${header(130, 2.7)}${header(500, 2.9)}${jacks(130, 3.4)}${jacks(500, 3.6)}
-        <text x="215" y="108" text-anchor="middle" class="tx sm b acc fade-in" ${d(3.1)}>(3) 2×8 header · lintel Z = 1.852 m</text>
-        <text x="585" y="108" text-anchor="middle" class="tx sm b acc fade-in" ${d(3.2)}>(3) 2×8 header · lintel Z = 1.852 m</text>
-        <text x="400" y="240" text-anchor="middle" class="tx sm b pass fade-in" ${d(3.8)}>(2) 2×6 jack studs</text>
-        <g class="fade-in" ${d(4.1)}>
+        ${header(130, 1.2)}${header(500, 1.4)}${jacks(130, 1.7)}${jacks(500, 1.9)}
+        <text x="215" y="108" text-anchor="middle" class="tx sm b acc fade-in" ${d(1.5)}>(3) 2×8 header · lintel Z = 1.852 m</text>
+        <text x="585" y="108" text-anchor="middle" class="tx sm b acc fade-in" ${d(1.6)}>(3) 2×8 header · lintel Z = 1.852 m</text>
+        <text x="400" y="240" text-anchor="middle" class="tx sm b pass fade-in" ${d(2.0)}>(2) 2×6 jack studs</text>
+        <g class="fade-in" ${d(2.2)}>
           <rect x="664" y="36" width="86" height="24" rx="3" class="fl-sheet" style="stroke:var(--accent);stroke-width:1.2"/><text x="707" y="52" text-anchor="middle" class="tx sm b acc">sheets ↻</text></g>
-        ${beat(3, "headless Bonsai regenerates FLOOR PLAN - 1ST and A100/A700/A750", 344)}` + grader(t, 4.8), "Wall elevation where headers and jack studs are added above two openings");
+        ${beat(3, "headless Bonsai regenerates FLOOR PLAN - 1ST and A100/A700/A750", 344)}` + grader(t, 2.7), "Wall elevation where headers and jack studs are added above two openings");
     },
 
     "slime-cua-rl": (t) => {
@@ -78,39 +78,39 @@
         <text x="${x + w / 2}" y="${y + 60}" text-anchor="middle" class="tx sm">${sub}</text></g>`;
       const pk = (path, cls, begin, dur) => `<circle r="5" class="${cls}" opacity="0"><set attributeName="opacity" to="1" begin="${begin}s"/><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${path}"/></circle>`;
       return svg(grid + beat(1, "existing RL framework — slime (text rollouts already work)") +
-        box(40, 80, 170, "OSWorld pool", "768 tasks · desktops", "ink-3", .2) +
-        box(320, 80, 170, "rollout", "screenshots → actions", "ink-3", .5) +
-        box(600, 80, 160, "trainer", "actor update", "ink-3", .8) +
+        box(40, 80, 170, "OSWorld pool", "768 tasks · desktops", "ink-3", 0) +
+        box(320, 80, 170, "rollout", "screenshots → actions", "ink-3", .2) +
+        box(600, 80, 160, "trainer", "actor update", "ink-3", .4) +
         `${beat(2, "agent adds computer-use RL: two reward sources behind one option, DAPO")}
-        ${box(320, 210, 170, "reward", "env score · or · judge", "warn", 2.6)}
-        ${box(600, 210, 160, "DAPO", "informative groups", "pass", 3)}
-        <path pathLength="1" class="sk acc draw" ${d(2.5)} d="M210 126 H320"/><path pathLength="1" class="sk acc draw" ${d(2.7)} d="M405 172 V210"/>
-        <path pathLength="1" class="sk acc draw" ${d(2.9)} d="M490 256 H600"/><path pathLength="1" class="sk acc draw" ${d(3.1)} d="M680 210 V172"/>
-        <path pathLength="1" class="sk ink draw" style="--d:3.3s;stroke-dasharray:1" d="M405 302 V330 H125 V172"/>
-        <text x="132" y="322" class="tx sm fade-in" ${d(3.5)}>desktops released</text>
-        ${pk("M210 126 H320", "fl-acc", 3.6, 1.6)}${pk("M405 172 V210", "fl-acc", 4.0, 1.2)}${pk("M490 256 H600", "fl-warn", 4.3, 1.6)}${pk("M680 210 V172", "fl-pass", 4.7, 1.2)}
-        <text x="512" y="244" class="tx sm warn fade-in" ${d(3.9)}>probe if uncertain</text>
-        ${beat(3, "grader launches the real training loop and inspects what was trained", 344)}` + grader(t, 4.8), "RL pipeline from OSWorld tasks through rollout, reward and DAPO training");
+        ${box(320, 210, 170, "reward", "env score · or · judge", "warn", 1.2)}
+        ${box(600, 210, 160, "DAPO", "informative groups", "pass", 1.5)}
+        <path pathLength="1" class="sk acc draw" ${d(1.1)} d="M210 126 H320"/><path pathLength="1" class="sk acc draw" ${d(1.3)} d="M405 172 V210"/>
+        <path pathLength="1" class="sk acc draw" ${d(1.5)} d="M490 256 H600"/><path pathLength="1" class="sk acc draw" ${d(1.7)} d="M680 210 V172"/>
+        <path pathLength="1" class="sk ink draw" style="--d:1.9s;stroke-dasharray:1" d="M405 302 V330 H125 V172"/>
+        <text x="132" y="322" class="tx sm fade-in" ${d(2.0)}>desktops released</text>
+        ${pk("M210 126 H320", "fl-acc", 2.0, 1.6)}${pk("M405 172 V210", "fl-acc", 2.3, 1.2)}${pk("M490 256 H600", "fl-warn", 2.5, 1.6)}${pk("M680 210 V172", "fl-pass", 2.8, 1.2)}
+        <text x="512" y="244" class="tx sm warn fade-in" ${d(2.1)}>probe if uncertain</text>
+        ${beat(3, "grader launches the real training loop and inspects what was trained", 344)}` + grader(t, 2.7), "RL pipeline from OSWorld tasks through rollout, reward and DAPO training");
     },
 
     "multienv-replay-reliability": (t) => {
       const chunk = (i, dl, fail) => `<rect x="${220 + i * 34}" y="128" width="26" height="22" rx="3" class="${fail ? "fl-fail" : "fl-acc"} fade-in" ${d(dl)}/>`;
       return svg(grid + beat(1, "existing multi-environment GUI replay evaluation") +
-        `<g class="fade-in" ${d(.2)}><rect x="40" y="96" width="150" height="86" rx="6" class="fl-sheet" style="stroke:var(--ink-3);stroke-width:1.6"/><text x="115" y="134" text-anchor="middle" class="tx b ink">client</text><text x="115" y="156" text-anchor="middle" class="tx sm">replay-eval</text></g>
-        <g class="fade-in" ${d(.5)}><rect x="610" y="96" width="150" height="86" rx="6" class="fl-sheet" style="stroke:var(--ink-3);stroke-width:1.6"/><text x="685" y="134" text-anchor="middle" class="tx b ink">model API</text><text x="685" y="156" text-anchor="middle" class="tx sm">SSE stream</text></g>
-        <path pathLength="1" class="sk ink draw" ${d(.8)} d="M190 139 H610"/>
+        `<g class="fade-in" ${d(0)}><rect x="40" y="96" width="150" height="86" rx="6" class="fl-sheet" style="stroke:var(--ink-3);stroke-width:1.6"/><text x="115" y="134" text-anchor="middle" class="tx b ink">client</text><text x="115" y="156" text-anchor="middle" class="tx sm">replay-eval</text></g>
+        <g class="fade-in" ${d(.2)}><rect x="610" y="96" width="150" height="86" rx="6" class="fl-sheet" style="stroke:var(--ink-3);stroke-width:1.6"/><text x="685" y="134" text-anchor="middle" class="tx b ink">model API</text><text x="685" y="156" text-anchor="middle" class="tx sm">SSE stream</text></g>
+        <path pathLength="1" class="sk ink draw" ${d(.35)} d="M190 139 H610"/>
         ${beat(2, "agent: strict SSE reassembly, no retry storms, honest resume accounting")}
-        ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>chunk(i, 2.6 + i * .12, false)).join("")}
-        <text x="400" y="118" text-anchor="middle" class="tx sm fade-in" ${d(2.6)}>chunks reassembled · finish_reason required</text>
-        <g class="fade-in" ${d(3.8)}><rect x="300" y="205" width="200" height="34" rx="4" class="fl-fail-soft" style="stroke:var(--fail);stroke-width:1.4"/><text x="400" y="227" text-anchor="middle" class="tx b fail">HTTP 500 / timeout</text></g>
-        <g class="fade-in" ${d(4.2)}><path d="M300 222 H200" class="sk fail" style="stroke-dasharray:5 5"/><text x="194" y="226" text-anchor="end" class="tx sm fail">no duplicate submission</text></g>
-        <g class="fade-in" ${d(4.4)}>
+        ${[0,1,2,3,4,5,6,7,8,9,10].map(i=>chunk(i, 1.1 + i * .07, false)).join("")}
+        <text x="400" y="118" text-anchor="middle" class="tx sm fade-in" ${d(1.1)}>chunks reassembled · finish_reason required</text>
+        <g class="fade-in" ${d(1.8)}><rect x="300" y="205" width="200" height="34" rx="4" class="fl-fail-soft" style="stroke:var(--fail);stroke-width:1.4"/><text x="400" y="227" text-anchor="middle" class="tx b fail">HTTP 500 / timeout</text></g>
+        <g class="fade-in" ${d(2.0)}><path d="M300 222 H200" class="sk fail" style="stroke-dasharray:5 5"/><text x="194" y="226" text-anchor="end" class="tx sm fail">no duplicate submission</text></g>
+        <g class="fade-in" ${d(2.2)}>
           <rect x="40" y="262" width="720" height="70" rx="6" class="fl-surf" style="stroke:var(--hairline-strong)"/>
           <text x="60" y="290" class="tx b ink">resume inventory</text>
-          ${Array.from({length: 24}, (_, i) => `<rect x="${220 + i * 21}" y="278" width="15" height="15" rx="2" class="${i % 7 === 5 ? "fl-ink3" : "fl-pass"} fade-in" style="--d:${4.5 + i * .04}s;${i % 7 === 5 ? "opacity:.35" : ""}"/>`).join("")}
+          ${Array.from({length: 24}, (_, i) => `<rect x="${220 + i * 21}" y="278" width="15" height="15" rx="2" class="${i % 7 === 5 ? "fl-ink3" : "fl-pass"} fade-in" style="--d:${2.3 + i * .03}s;${i % 7 === 5 ? "opacity:.35" : ""}"/>`).join("")}
           <text x="60" y="316" class="tx sm">missing results stay in the strict_rate denominator</text>
         </g>
-        ${beat(3, "grader injects transport faults and replays interrupted runs", 344)}` + grader(t, 4.8), "Streaming client receiving chunks, a server error without duplicate retry, and a resume inventory");
+        ${beat(3, "grader injects transport faults and replays interrupted runs", 344)}` + grader(t, 2.7), "Streaming client receiving chunks, a server error without duplicate retry, and a resume inventory");
     },
 
     "lighthermes-memory-refactor": (t) => svg(grid + beat(1, "existing agent runtime with scattered multi-tier memory") +

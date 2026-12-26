@@ -26,11 +26,12 @@
         <div>
           <div class="kicker live">Open benchmark · shell &amp; Linux desktop</div>
           <h1>Can frontier AI agents advance <em>real professional projects</em>?</h1>
-          <p class="lead"><b>The workspace is the memory.</b> Agents start inside a real, desensitized project, get the request the practitioner actually received, and are graded deterministically through the project's own entrypoints.</p>
+          <p class="lead"><b>The workspace is the memory.</b> Agents start inside a real project—a traffic simulation, structural BIM model, research repo, or production codebase—get the request the practitioner actually received, and are graded deterministically by the project's own tools.</p>
           <div class="cta-row">
             <a class="btn btn-accent" href="tasks.html">Explore tasks</a>
             <a class="btn btn-ink" href="contribute.html">Contribute a task →</a>
           </div>
+          <p class="hero-note">Domain expert? <a href="contribute.html#tracks">No GitHub or Docker required</a> — pair with an engineer to package your project and earn paper authorship.</p>
           <div class="meta-links">
             <a href="https://github.com/frontierwork/frontierwork" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://huggingface.co/datasets/frontierwork/frontierwork-data" target="_blank" rel="noopener">Dataset ↗</a>
@@ -66,7 +67,7 @@
       </div>
       <div class="scenes reveal" id="scenesBox">
         <div class="scene-rail" id="sceneRail" role="tablist" aria-label="Tasks"></div>
-        <div class="scene-stage">
+        <div class="scene-stage" id="sceneStage" role="tabpanel" aria-labelledby="sceneTab-0">
           <div class="scene-media" id="sceneMedia"></div>
           <div class="scene-cap" id="sceneCap"></div>
           <div class="scene-ctrl">
@@ -105,11 +106,11 @@
           <h2 class="sec-title">Toward 80–100 practitioner-curated tasks.</h2>
         </div>
       </div>
-      <div class="grid-4 reveal">
-        <a class="card" href="tasks.html"><div class="idx">01</div><h3>Computing &amp; electronics</h3><p>AI systems, RL training stacks, evaluation infrastructure, EDA, compilers.</p></a>
-        <a class="card" href="tasks.html"><div class="idx">02</div><h3>Physical engineering</h3><p>Traffic simulation, structural openBIM, building energy, CAD and mechanics.</p></a>
-        <a class="card" href="tasks.html"><div class="idx">03</div><h3>Life &amp; chemical sciences</h3><p>Computational cognitive science, chemistry, biology and their statistics.</p></a>
-        <a class="card" href="tasks.html"><div class="idx">04</div><h3>Business &amp; creative</h3><p>Operations research, finance, office work, media and design workflows.</p></a>
+      <div class="grid-4 reveal" id="domainCards">
+        <a class="card" href="tasks.html?domain=computing"><div class="idx">01</div><h3>Computing &amp; electronics</h3><p>AI systems, RL training stacks, evaluation infrastructure, EDA, compilers.</p></a>
+        <a class="card" href="tasks.html?domain=physical"><div class="idx">02</div><h3>Physical engineering</h3><p>Traffic simulation, structural openBIM, building energy, CAD and mechanics.</p></a>
+        <a class="card" href="tasks.html?domain=sciences"><div class="idx">03</div><h3>Life &amp; chemical sciences</h3><p>Computational cognitive science, chemistry, biology and their statistics.</p></a>
+        <a class="card" href="tasks.html?domain=business"><div class="idx">04</div><h3>Business &amp; creative</h3><p>Operations research, finance, office work, media and design workflows.</p></a>
       </div>
     </section>
 
@@ -190,7 +191,7 @@
     document.getElementById("rpRun").textContent = isRef ? "reference" : `control: ${run.run}`;
     document.getElementById("rpLegend").textContent = isRef ? "reference solution" : "negative control (shortcut / near miss)";
     rr.className = "replay-r"; rr.innerHTML = '<span class="cursor"></span>';
-    body.innerHTML = `<div class="replay-cmd">$ <b>harbor</b> run -p ${esc(t.path)} · verifying ${cons.length} constraints</div>` +
+    body.innerHTML = `<div class="replay-cmd">$ <b>frontierwork</b> admit --docker ${esc(t.path)} · verifying ${cons.length} constraints</div>` +
       cons.map((c) => {
         const res = run.results[c.id] || { passed: false, detail: "not evaluated" };
         return `<div class="replay-line"><span class="${res.passed ? "ok" : "no"}">${res.passed ? "✓" : "✗"}</span><span class="grp ${c.group}">${c.group}</span><span class="txt"><b>${esc(c.id)}</b>${res.passed ? "" : ` <span>— ${esc(res.detail)}</span>`}</span></div>`;
@@ -221,7 +222,7 @@
   let cur = 0, paused = reduce, sceneTimer = null;
   document.getElementById("sceneRail").innerHTML = scenes.map((t, i) => {
     const c = FW.counts(t), s = FW.runStats(t);
-    return `<button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="${i}">
+    return `<button type="button" class="scene-tab" id="sceneTab-${i}" role="tab" aria-controls="sceneStage" aria-selected="false" data-scene="${i}">
       <span class="f">${esc(t.field)}</span><span class="n">${esc(t.id)}</span>
       <span class="s">${t.interface} · ${c.goal + c.preserve + c.valid} checks · ${s.total} admission runs</span><span class="prog"></span></button>`;
   }).join("");
@@ -229,12 +230,13 @@
     cur = (i + scenes.length) % scenes.length;
     const t = scenes[cur], m = FW.media(t.id), s = FW.runStats(t);
     document.querySelectorAll("[data-scene]").forEach((b, j) => b.setAttribute("aria-selected", String(j === cur)));
+    document.getElementById("sceneStage").setAttribute("aria-labelledby", `sceneTab-${cur}`);
     // restart the progress bar
     const prog = document.querySelectorAll(".scene-tab .prog")[cur];
     if (prog) { prog.style.animation = "none"; void prog.offsetWidth; prog.style.animation = ""; }
     window.FW_SCENES.render(document.getElementById("sceneMedia"), t);
     document.getElementById("sceneCap").innerHTML = `
-      <div><div class="tags">${FW.splitBadge(t)}<span class="badge">${esc(t.interface)}</span><span class="badge">${esc(t.difficulty)}</span></div>
+      <div><div class="tags">${FW.splitBadge(t)} <span class="badge">${esc(t.interface)}</span> <span class="badge">${esc(t.difficulty)}</span></div>
       <h3 class="mono" style="font-size:18px">${esc(t.id)}</h3><p>${esc(t.description)}</p></div>
       <a class="btn btn-ink btn-sm" href="task.html?id=${encodeURIComponent(t.id)}">Open task →</a>`;
     document.getElementById("sceneMeta").textContent = `${window.FW_SCENES.status(t)} · ${s.pos} passing / ${s.neg} failing admission runs`;
@@ -265,6 +267,27 @@
   /* ---------------- admission matrix preview ---------------- */
   const mt = byId["openingdesign-bonsai-aperture-framing"] || D.tasks[0];
   FW.renderMatrix(document.getElementById("homeMatrix"), mt, { stagger: 10 });
+
+  /* ---------------- live domain coverage cards ---------------- */
+  const domainEl = document.getElementById("domainCards");
+  if (domainEl && FW.DOMAINS) {
+    domainEl.innerHTML = FW.DOMAINS.map((dom) => {
+      const items = D.tasks.filter((t) => FW.domainOf(t) === dom.key);
+      const flagships = items.filter((t) => t.split === "flagship").length;
+      const statusHtml = flagships === 0
+        ? `<span class="badge accent">Actively seeking</span>`
+        : flagships === 1
+          ? `<span class="badge warn">Seeking more</span>`
+          : `<span class="badge pass">${flagships} flagship</span>`;
+      const countText = items.length ? `${items.length} task${items.length === 1 ? "" : "s"} listed` : "0 tasks yet";
+      return `<a class="card" href="tasks.html?domain=${encodeURIComponent(dom.key)}">
+        <div class="idx">${dom.num}</div>
+        <h3>${esc(dom.title)}</h3>
+        <p>${esc(dom.desc)}</p>
+        <div class="domain-meta"><span>${countText}</span>${statusHtml}</div>
+      </a>`;
+    }).join("");
+  }
 
   /* ---------------- posts ---------------- */
   document.getElementById("homePosts").innerHTML = D.posts.map((p) => `

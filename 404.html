@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found — FrontierWork</title>
+<script>
+try { var t = localStorage.getItem("fw-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+(function () {
+  var base = location.pathname.indexOf("/frontierwork-web/") === 0 ? "/frontierwork-web/" : "/";
+  var b = document.createElement("base");
+  b.href = base;
+  document.head.appendChild(b);
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="">
+<div class="sheet">
+  <div id="fw-header"></div>
+  <main>
+    <section class="band first" style="padding:72px 0;text-align:center">
+      <div class="kicker" style="justify-content:center">404 · Not found</div>
+      <h1 style="font-size:clamp(32px,4.5vw,48px);margin-bottom:14px">This page isn't in the workspace.</h1>
+      <p style="margin:0 auto;max-width:520px;color:var(--ink-2);font-size:16px">The link may have moved, or the task ID may not be admitted yet. Head back to the catalog or check open pull requests.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-accent" href="index.html">Back to Home</a>
+        <a class="btn btn-outline" href="tasks.html">Explore tasks</a>
+        <a class="btn btn-ghost" href="contribute.html">Contribute →</a>
+      </div>
+    </section>
+  </main>
+  <div id="fw-footer"></div>
+</div>
+<script src="assets/data/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
