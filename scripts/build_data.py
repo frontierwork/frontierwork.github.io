@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Regenerate the site's data and blog pages from github.com/frontierwork/frontierwork.
+
+Usage:  python3 scripts/build_data.py
+
+Writes:
+  assets/data/site-data.js   window.FW_DATA = {...}  (tasks, constraints, admission runs, PRs, people)
+  blog/<slug>.html           blog posts rendered from Markdown sources in the repo
+
+Every value on the site that describes a task comes from this file. Nothing is typed by hand:
+task.toml -> metadata, tests/constraints.toml -> G/P/V constraints, admission.json -> control matrix.
+Hand-maintained media (screenshots / recordings) lives separately in assets/data/media.js.
+"""
+import html
+import json
+import re
+import sys
+import tomllib
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO = "frontierwork/frontierwork"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main"
+API = f"https://api.github.com/repos/{REPO}"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def fetch(url, binary=False):
+    req = urllib.request.Request(url, headers={"User-Agent": "frontierwork-site-build"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read()
+    return data if binary else data.decode("utf-8")
+
+
+def fetch_json(url):
+    return json.loads(fetch(url))
+
+
+def list_dir(path):
+    try:
+        return [x["name"] for x in fetch_json(f"{API}/contents/{path}") if x["type"] == "dir"]
+    except Exception:
+        return []
+
+
+def load_task(path, split):
+    meta = tomllib.loads(fetch(f"{RAW}/{path}/task.toml"))
+    constraints = tomllib.loads(fetch(f"{RAW}/{path}/tests/constraints.toml")).get("constraint", [])
+    admission = fetch_json(f"{RAW}/{path}/admission.json")
+    m = meta.get("metadata", {})
+    env = meta.get("environment", {})
+    runs = []
+    for r in admission.get("runs", []):
+        runs.append({
+            "run": r.get("run"),
+            "kind": r.get("kind"),
+            "reward": r.get("reward"),
+            "results": {c["id"]: {"passed": bool(c.get("passed")), "detail": c.get("detail", "")}
+                        for c in r.get("constraints", [])},
+        })
+    tid = path.split("/")[-1]
+    return {
+        "id": tid,
+        "path": path,
+        "split": split,
+        "description": meta.get("task", {}).get("description", ""),
+        "keywords": meta.get("task", {}).get("keywords", []),
+        "field": m.get("field", ""),
+        "origin": m.get("origin", ""),
+        "difficulty": m.get("difficulty", ""),
+        "toolchain": m.get("toolchain", ""),
+        "interface": m.get("interface", ""),
+        "workdir": m.get("workdir", ""),
+        "credits": m.get("credits", {}),
+        "agent_timeout_sec": meta.get("agent", {}).get("timeout_sec"),
+        "verifier_timeout_sec": meta.get("verifier", {}).get("timeout_sec"),
+        "cpus": env.get("cpus"),
+        "memory_mb": env.get("memory_mb"),
+        "constraints": [{
+            "id": c.get("id"), "group": c.get("group"), "source": c.get("source"),
+            "statement": c.get("statement", ""), "evidence": c.get("evidence", ""),
+        } for c in constraints],
+        "admitted": bool(admission.get("admitted")),
+        "content_sha256": admission.get("content_sha256", ""),
+        "runs": runs,
+    }
+
+
+def load_people():
+    toml = tomllib.loads(fetch(f"{RAW}/contributors.toml"))
+    ledger = fetch(f"{RAW}/CONTRIBUTORS.md")
+    people = []
+    for handle, p in toml.get("people", {}).items():
+        total = None
+        for line in ledger.splitlines():
+            if f"[@{handle}]" in line and line.startswith("|"):
+                mt = re.findall(r"\*\*(\d+(?:\.\d+)?)\*\*", line)
+                if mt:
+                    total = float(mt[-1])
+        tier = p.get("tier_override")
+        if tier != "lead":
+            if total is None:
+                tier = "acknowledgement"
+            elif total >= toml["rules"]["core_threshold"]:
+                tier = "core"
+            elif total >= toml["rules"]["contributor_threshold"]:
+                tier = "contributor"
+            else:
+                tier = "acknowledgement"
+        people.append({
+            "handle": handle, "name": p.get("name"), "affiliations": p.get("affiliations", []),
+            "profile": p.get("profile") or f"https://github.com/{handle}", "tier": tier,
+            "points": total, "roles": p.get("roles", []),
+        })
+    return {"people": people, "rules": toml.get("rules", {}), "freeze_date": toml.get("freeze_date")}
+
+
+def load_open_prs():
+    prs = []
+    for p in fetch_json(f"{API}/pulls?state=open&per_page=50"):
+        title = p["title"]
+        if not title.startswith("feat(tasks)"):
+            continue
+        prs.append({"number": p["number"], "title": title, "author": p["user"]["login"],
+                    "url": p["html_url"], "created_at": p["created_at"][:10]})
+    return prs
+
+
+# ---------------------------------------------------------------- minimal Markdown -> HTML (blog)
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{link(m.group(2))}">{m.group(1)}</a>', s)
+    return s
+
+
+def link(href):
+    if href.startswith(("http://", "https://", "#", "mailto:")):
+        return href
+    return f"https://github.com/{REPO}/blob/main/{href}"
+
+
+def md_to_html(md):
+    out, para, lst, quote = [], [], None, []
+    lines = md.splitlines()
+    i = 0
+
+    def flush():
+        nonlocal para, lst, quote
+        if para:
+            out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
+        if lst:
+            tag, items = lst
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); lst = None
+        if quote:
+            out.append(f"<blockquote><p>{inline(' '.join(quote))}</p></blockquote>"); quote = []
+
+    while i < len(lines):
+        ln = lines[i]
+        if ln.strip() == "$$":
+            flush(); j = i + 1; buf = []
+            while j < len(lines) and lines[j].strip() != "$$":
+                buf.append(lines[j]); j += 1
+            out.append('<div class="math-block">$$' + html.escape("\n".join(buf)) + "$$</div>")
+            i = j + 1; continue
+        if ln.startswith("```"):
+            flush(); j = i + 1; buf = []
+            while j < len(lines) and not lines[j].startswith("```"):
+                buf.append(lines[j]); j += 1
+            out.append("<pre><code>" + html.escape("\n".join(buf)) + "</code></pre>")
+            i = j + 1; continue
+        h = re.match(r"^(#{1,4})\s+(.*)", ln)
+        if h:
+            flush(); lvl = len(h.group(1)) + 1
+            text = h.group(2)
+            anchor = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+            out.append(f'<h{lvl} id="{anchor}">{inline(text)}</h{lvl}>'); i += 1; continue
+        if ln.strip() == "---":
+            flush(); out.append("<hr>"); i += 1; continue
+        if ln.startswith(">"):
+            if para or lst: flush()
+            quote.append(ln.lstrip("> ").strip()); i += 1; continue
+        ul = re.match(r"^\s*[-*]\s+(.*)", ln)
+        ol = re.match(r"^\s*\d+\.\s+(.*)", ln)
+        if ul or ol:
+            tag = "ul" if ul else "ol"
+            if para or quote: flush()
+            if lst and lst[0] != tag: flush()
+            if not lst: lst = (tag, [])
+            lst[1].append((ul or ol).group(1)); i += 1; continue
+        if not ln.strip():
+            flush(); i += 1; continue
+        if lst and ln.startswith("   "):
+            lst[1][-1] += " " + ln.strip(); i += 1; continue
+        if quote: flush()
+        para.append(ln.strip()); i += 1
+    flush()
+    return "\n".join(out)
+
+
+BLOG_SOURCES = [
+    {
+        "slug": "what-we-are-looking-for",
+        "source": "WHAT_WE_ARE_LOOKING_FOR.md",
+        "category": "Methodology",
+        "summary": "What makes a FrontierWork task good, what makes it genuinely hard, and how graders avoid both shortcuts and false rejections.",
+    },
+    {
+        "slug": "lite-split",
+        "source": "lite/README.md",
+        "category": "Benchmark",
+        "summary": "Why verified tasks that frontier models already saturate move to a separate lite/ split instead of being discarded.",
+    },
+]
+
+
+def first_commit_date(path):
+    try:
+        commits = fetch_json(f"{API}/commits?path={path}&per_page=100")
+        return commits[-1]["commit"]["committer"]["date"][:10]
+    except Exception:
+        return ""
+
+
+def build_blog():
+    posts = []
+    tpl = (ROOT / "scripts" / "blog_template.html").read_text()
+    for b in BLOG_SOURCES:
+        md = fetch(f"{RAW}/{b['source']}")
+        md = re.sub(r"<!--.*?-->", "", md, flags=re.S).strip()
+        title_m = re.match(r"^#\s+(.*)", md)
+        title = title_m.group(1).strip() if title_m else b["slug"]
+        body = md[title_m.end():] if title_m else md
+        date = first_commit_date(b["source"])
+        words = len(re.findall(r"\w+", body))
+        post = {**b, "title": title, "date": date, "minutes": max(1, round(words / 230)),
+                "url": f"blog/{b['slug']}.html"}
+        page = (tpl.replace("{{TITLE}}", html.escape(title))
+                   .replace("{{SUMMARY}}", html.escape(b["summary"]))
+                   .replace("{{CATEGORY}}", html.escape(b["category"]))
+                   .replace("{{DATE}}", date)
+                   .replace("{{MINUTES}}", str(post["minutes"]))
+                   .replace("{{SOURCE_URL}}", f"https://github.com/{REPO}/blob/main/{b['source']}")
+                   .replace("{{SOURCE}}", b["source"])
+                   .replace("{{BODY}}", md_to_html(body)))
+        (ROOT / "blog").mkdir(exist_ok=True)
+        (ROOT / "blog" / f"{b['slug']}.html").write_text(page)
+        posts.append(post)
+    return posts
+
+
+def main():
+    tasks = []
+    for split, base in (("flagship", "tasks"), ("lite", "lite"), ("example", "examples")):
+        for name in sorted(list_dir(base)):
+            try:
+                tasks.append(load_task(f"{base}/{name}", split))
+                print(f"  ok  {base}/{name}")
+            except Exception as e:
+                print(f"  skip {base}/{name}: {e}", file=sys.stderr)
+    data = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": f"https://github.com/{REPO}",
+        "tasks": tasks,
+        "open_prs": load_open_prs(),
+        "contributors": load_people(),
+        "posts": build_blog(),
+    }
+    out = ROOT / "assets" / "data" / "site-data.js"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("/* Generated by scripts/build_data.py from github.com/frontierwork/frontierwork. Do not edit. */\n"
+                   "window.FW_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+    print(f"wrote {out.relative_to(ROOT)}: {len(tasks)} tasks, {len(data['open_prs'])} open PRs, "
+          f"{len(data['posts'])} posts")
+
+
+if __name__ == "__main__":
+    main()
