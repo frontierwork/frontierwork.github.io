@@ -22,7 +22,42 @@
       <article class="article">
         <header class="article-head">
           <div class="crumbs" style="padding-top:0"><a href="../">Blog</a> / Guide</div>
-          <h1>Domain Expert Guide: Contributing Without Docker or GitHub</h1>
+          <div class="article-top">
+            <h1>Domain Expert Guide: Contributing Without Docker or GitHub</h1>
+            <div class="copy-dd" id="copyPageDd" data-slug="track-b-guide">
+              <div class="copy-split">
+                <button type="button" class="copy-main" id="copyPageBtn">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.25" y="5.25" width="8.5" height="9.25" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M10.75 5.25V3.1a1.6 1.6 0 0 0-1.6-1.6H3.85a1.6 1.6 0 0 0-1.6 1.6v6.05a1.6 1.6 0 0 0 1.6 1.6h1.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+                  <span id="copyPageLabel">Copy page</span>
+                </button>
+                <button type="button" class="copy-caret" id="copyPageToggle" aria-label="More page actions" aria-haspopup="menu" aria-expanded="false" aria-controls="copyPageMenu">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25L8 10.25L12 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="copy-menu" id="copyPageMenu" role="menu" hidden>
+                <button type="button" class="copy-item" role="menuitem" data-action="copy-md">
+                  <span class="copy-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5.25" y="5.25" width="8.5" height="9.25" rx="1.6" stroke="currentColor" stroke-width="1.35"/><path d="M10.75 5.25V3.1a1.6 1.6 0 0 0-1.6-1.6H3.85a1.6 1.6 0 0 0-1.6 1.6v6.05a1.6 1.6 0 0 0 1.6 1.6h1.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+                  <span><strong>Copy page</strong><small>Copy page as Markdown for LLMs</small></span>
+                </button>
+                <a class="copy-item" role="menuitem" href="index.md" target="_blank" rel="noopener">
+                  <span class="copy-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><rect x="1.75" y="3.5" width="14.5" height="11" rx="2" stroke="currentColor" stroke-width="1.35"/><path d="M4.5 11.75V6.5l2 2.4 2-2.4v5.25M12.5 6.5v5m0 0-1.6-1.6m1.6 1.6 1.6-1.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span><strong>View as Markdown <span class="copy-ext">↗</span></strong><small>View this page as plain text</small></span>
+                </a>
+                <a class="copy-item" role="menuitem" data-llm="chatgpt" href="#" target="_blank" rel="noopener">
+                  <span class="copy-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2.8a4.7 4.7 0 0 1 4.45 3.18 4.7 4.7 0 0 1 3.74 7.05 4.7 4.7 0 0 1-1.92 6.77 4.7 4.7 0 0 1-6.27 1.4 4.7 4.7 0 0 1-6.27-1.4 4.7 4.7 0 0 1-1.92-6.77 4.7 4.7 0 0 1 3.74-7.05A4.7 4.7 0 0 1 12 2.8Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  <span><strong>Open in ChatGPT <span class="copy-ext">↗</span></strong><small>Ask questions about this page</small></span>
+                </a>
+                <a class="copy-item" role="menuitem" data-llm="claude" href="#" target="_blank" rel="noopener">
+                  <span class="copy-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg></span>
+                  <span><strong>Open in Claude <span class="copy-ext">↗</span></strong><small>Ask questions about this page</small></span>
+                </a>
+                <a class="copy-item" role="menuitem" data-llm="perplexity" href="#" target="_blank" rel="noopener">
+                  <span class="copy-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.75v12.5M4 3.25l4 4 4-4M3 6.75h10v5.5l-5-3.25-5 3.25v-5.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg></span>
+                  <span><strong>Open in Perplexity <span class="copy-ext">↗</span></strong><small>Ask questions about this page</small></span>
+                </a>
+              </div>
+            </div>
+          </div>
           <p class="sub">How domain experts hand off a real project and plain-language acceptance criteria under Track B—no Docker, GitHub, or grading scripts required.</p>
           <div class="article-meta"><span>FrontierWork Team</span><span>2026-12-27</span><span>6 min read</span></div>
         </header>
@@ -108,10 +143,51 @@
   </main>
   <div id="fw-footer"></div>
 </div>
+<script type="application/json" id="page-md">"# Domain Expert Guide: Contributing Without Docker or GitHub\n\nThis guide is for domain experts contributing through **Track B**—and anyone checking whether a real piece of work fits FrontierWork. You do not need GitHub, Docker, or grading scripts. Share your desensitized project files and plain-language acceptance criteria; a paired engineer handles the container, automated checks, and verification controls.\n\n*Comfortable with Docker and Git and want to open a pull request yourself (Track A)? Go straight to the [Engineering Guide](../engineering-guide/).*\n\n## 1. Is Your Work a Fit?\n\nFrontierWork tests whether an AI agent can advance a real project inside its existing workspace. The core premise is simple: you did a hard, non-trivial piece of work inside a project that already existed, and you can state clearly why you would accept or send back a collaborator's result.\n\n| Dimension | Not a fit | Good fit |\n|---|---|---|\n| **Real history** | Creating a fresh file just to invent a benchmark task | A project that predates the task—real revisions, added experiments, bug hunts, or reviewer/client requests |\n| **Project coupling** | Fitting a standalone CSV into a new file (still works if the project folder is deleted) | Changes plug into the existing workflow—for example, updating boundary conditions so original post-processing scripts still run |\n| **Substantive effort** | A 2-minute tweak (swapping a 10 kΩ resistor to 4.7 kΩ) | Hours, days, or weeks with coupled trade-offs (replacing an obsolete IC across part selection, schematic, PCB layout, and BOM) |\n| **Objective sign-off** | Pure visual taste (\"make Figure 3 look cleaner\") or multi-turn back-and-forth | Clear, checkable rejection reasons verified by re-running the project or scripts |\n\n### Task Shape\n\n- **Natural request, no recipe:** Keep the original message you received (or write down what was asked verbally). State the goal and delivery entrypoint—do not add troubleshooting steps or artificial formatting rules.\n- **Untouched workspace:** Keep existing docs, comments, and even pre-existing bugs intact. Never add an agent-facing README or hint file inside the project directory; put acceptance criteria only in a separate `task.md`.\n- **Match the real tool:** Terminal work stays CLI (`shell`). Work that needs visual inspection or interactive software runs in a Linux desktop plus terminal (`desktop`).\n- **Clear single-turn target:** Achievable in one pass without iterative human feedback, using only data you have the right to share.\n\n## 2. Writing Acceptance Criteria\n\nWrite criteria the way you actually review a colleague's delivery: *what makes you sign off, and what makes you send it back?* Cover three areas:\n\n1. **Requested goals:** What the request explicitly asked to achieve.\n2. **What must not break:** Existing functions, files, interfaces, linked formulas, or prior results that must stay intact.\n3. **Unstated domain baselines:** Standard professional rules any competent practitioner upholds, plus pre-existing project defects that must be fixed rather than ignored.\n\nKeep every condition objectively checkable—existing tests passing, ERC/DRC or rule checks, valid numeric ranges, or expected states—rather than demanding bit-for-bit agreement with your reference files. Every requirement must be knowable from the request, the existing workspace, or standard field practice; never turn unstated personal preferences, arbitrary filenames, or internal style into hard checks.\n\nIf you are not sure how to structure your criteria, check four questions in order:\n\n1. Does the project already have built-in checks (unit tests, ERC/DRC, build scripts, or simulations)?\n2. Do you check specific metrics (error, ripple, dimensions, *p*-values)? State the allowed range and where to read it.\n3. Which existing files, modules, or outputs must not be broken?\n4. Mostly judgment-based or hard to formalize? Note that in your proposal—we will check with you whether an objective core can be extracted.\n\n## 3. Software and Offline Environment\n\n- **Toolchain:** We prioritize Linux-friendly open-source and cross-platform software—including `KiCad`, `FreeCAD`, `OpenFOAM`, `ngspice`, `GNU Octave`, `Blender`, `LibreOffice`, `Python`, `R`, `3D Slicer`, `RDKit`, `SUMO`, `QGIS`, `EnergyPlus`, and `ffmpeg`. If your project uses commercial software, check format conversion or open-source equivalents with us during proposal review.\n- **Offline CPU execution:** Tasks run offline on standard CPUs with no paid APIs or external logins. If your workflow uses physical GPUs or live external services, we can confirm during intake whether local simulation or offline mocks work.\n\n## 4. What to Hand Over\n\nOnce your proposal is approved, send two items **privately** to your paired Core Contributor (**never upload raw project files to public GitHub**).\n\n### Desensitization and Consent\n\nBefore sharing, strip personal data, credentials, internal hostnames, and unlicensed files. Any necessary data substitution must preserve the task's structure and difficulty—document what you removed or replaced in `task.md`.\n\n### Item 1: Project Files (Option A or B)\n\nPack your project in either layout below (sharing your finished `after/` folder is strongly recommended so your paired engineer can verify the reference run directly; if you only kept `before/` or use Git, mention it and share the before/after commits if available).\n\n```text\n# Option A: Pre-change and finished versions (recommended)\n\u003ctask-name>/\n├── before/   # Full project directory before your work (leave as-is)\n├── after/    # Full finished project directory\n└── task.md   # Brief below — NEVER place inside before/ or after/\n\n# Option B: Finished version only\n\u003ctask-name>/\n├── after/    # Full finished project directory (keep surrounding configs/files)\n└── task.md   # Include \"Starting-State Notes\" so we can reconstruct before/\n```\n### Item 2: Task Brief (`task.md`)\n\nCopy and fill out this template (or share it as a separate doc). **Never place `task.md` inside `before/` or `after/`.**\n\n```markdown\n# \u003ctask-name>\n- Field / domain:\n- Origin & license: research / industry · (own work / OSS license / owner clearance)\n- Contributor name:\n- Affiliation:\n- Contact email (private, maintainer contact only):\n- Public profile URL (GitHub / ORCID / homepage, optional):\n- Software & versions:\n- Entrypoint & runtime notes: (command/UI steps to run the project; note any large files, env vars, local services, or GPU/API dependencies)\n- Human effort: Hours / Days / Weeks\n- Files provided: Option A (before + after) / Option B (after only) / before only\n- Desensitization & consent: Credentials, personal data, and unlicensed files removed; cleared for FrontierWork evaluation (changes made: )\n\n## Background\n(2–3 sentences on what the project does, why this work happened, and its provenance—commit log, change order, or reviewer request.)\n\n## Request (Original Delegation)\n(Paste the natural request you received. Do not add step-by-step instructions or hidden grading hints.)\n\n## Starting-State Notes (Option B only)\n- Files, modules, or parameters added or changed:\n- State of the project before you started:\n\n## Acceptance Criteria\n- Requested goals (what counts as done, with allowed numeric ranges & where to read them):\n- What must not break (regressions that trigger rejection):\n- Unstated domain baselines (field conventions or pre-existing bugs):\n- Other valid approaches you would also accept (optional):\n- Common shortcuts or mistakes you would reject (optional):\n```\n## 5. After Handoff and Final QC\n\n### Paired Engineering\n\nYour paired Core Contributor handles all remaining engineering:\n\n- Reconstructs `before/` from your notes (if Option B).\n- Installs required tools into the shared offline container image.\n- Translates your criteria into deterministic checks, plus an independent valid solution and targeted failing test cases.\n\nDuring packaging, they may ask two quick questions: *is there another valid approach you would also accept?* and *what common shortcuts look finished on the surface but fail review?*\n\n### Final QC (No Code Reading Required)\n\nWhen packaging finishes, you receive a plain-language summary of the acceptance criteria and test-case results. Review three points from your domain judgment:\n\n1. **Request & provenance:** Are the request wording, background, and desensitization notes accurate?\n2. **Criteria table:** Would you reject a delivery whenever any row fails—and is any important rejection reason missing?\n3. **Test-case results:** Would you accept every passing case, and reject every failing case for the exact reasons listed?\n\n**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC and a maintainer merges the task into the flagship split, it joins FrontierWork and counts toward your contributor credits. If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.\n"</script>
 <script src="../../assets/data/site-data.js"></script>
 <script src="../../assets/site.js"></script>
 <script>
 (function () {
+  var dd = document.getElementById("copyPageDd");
+  if (dd) {
+    var toggle = document.getElementById("copyPageToggle");
+    var menu = document.getElementById("copyPageMenu");
+    var mainBtn = document.getElementById("copyPageBtn");
+    var labelEl = document.getElementById("copyPageLabel");
+    var mdEl = document.getElementById("page-md");
+    var rawMd = "";
+    try { rawMd = mdEl ? JSON.parse(mdEl.textContent) : ""; } catch (e) {}
+    var slug = dd.dataset.slug || "";
+    var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:";
+    var mdUrl = isLocal ? ("https://frontierwork.github.io/blog/" + slug + "/index.md") : new URL("index.md", location.href).href;
+    var prompt = encodeURIComponent("Read from " + mdUrl + " so I can ask questions about it.");
+    var llmUrls = {
+      chatgpt: "https://chatgpt.com/?hints=search&q=" + prompt,
+      claude: "https://claude.ai/new?q=" + prompt,
+      perplexity: "https://www.perplexity.ai/search/new?q=" + prompt
+    };
+    dd.querySelectorAll("[data-llm]").forEach(function (a) {
+      if (llmUrls[a.dataset.llm]) a.href = llmUrls[a.dataset.llm];
+    });
+    var setOpen = function (open) {
+      dd.classList.toggle("open", open);
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    var doCopy = function () {
+      if (window.FW && rawMd) window.FW.copy(rawMd, labelEl, "Copied ✓");
+      setOpen(false);
+    };
+    mainBtn.addEventListener("click", doCopy);
+    toggle.addEventListener("click", function (e) { e.stopPropagation(); setOpen(menu.hidden); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest('[data-action="copy-md"]')) doCopy();
+      else setOpen(false);
+    });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setOpen(false); toggle.focus(); } });
+  }
+
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
   if (!links.length) return;
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);

@@ -14,6 +14,7 @@ Hand-maintained media (screenshots / recordings) lives separately in assets/data
 """
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -29,7 +30,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def fetch(url, binary=False):
-    req = urllib.request.Request(url, headers={"User-Agent": "frontierwork-site-build"})
+    headers = {"User-Agent": "frontierwork-site-build"}
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     return data if binary else data.decode("utf-8")
@@ -311,7 +316,15 @@ def build_blog():
         else:
             toc_html = ""
             wrap_cls = ""
+        clean_md = re.sub(
+            r'^```([a-zA-Z0-9_-]*)(?:\s+title="[^"]+")?(?:\s+copy)?\s*$',
+            lambda m: "```" + m.group(1),
+            f"# {title}\n\n{body.strip()}\n",
+            flags=re.M,
+        )
+        raw_md_json = json.dumps(clean_md, ensure_ascii=False).replace("<", "\\u003c")
         page = (tpl.replace("{{TITLE}}", html.escape(title))
+                   .replace("{{SLUG}}", html.escape(b["slug"]))
                    .replace("{{SUMMARY}}", html.escape(b["summary"]))
                    .replace("{{CATEGORY}}", html.escape(b["category"]))
                    .replace("{{DATE}}", date)
@@ -319,10 +332,12 @@ def build_blog():
                    .replace("{{SOURCE_HTML}}", src_html)
                    .replace("{{WRAP_CLASS}}", wrap_cls)
                    .replace("{{TOC}}", toc_html)
+                   .replace("{{RAW_MD_JSON}}", raw_md_json)
                    .replace("{{BODY}}", body_html))
         out_dir = blog_root / b["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(page)
+        (out_dir / "index.md").write_text(clean_md)
         posts.append(post)
     return posts
 
