@@ -242,6 +242,12 @@ def build_blog():
         title_m = re.match(r"^#\s+(.*)", md)
         title = title_m.group(1).strip() if title_m else b["slug"]
         body = md[title_m.end():] if title_m else md
+        if b["slug"] == "what-we-are-looking-for":
+            body = re.sub(
+                r"\n---\s*\n+\*Note:[^\n]*arXiv:2607\.12217[^\n]*\*\s*$",
+                "\n\n## References\n\n1. Ivan Bercovich. *Good Benchmarks*. [arXiv:2607.12217](https://arxiv.org/abs/2607.12217), 2026.\n",
+                body,
+            )
         date = first_commit_date(b["source"])
         words = len(re.findall(r"\w+", body))
         post = {**b, "title": title, "date": date, "minutes": max(1, round(words / 230)),
