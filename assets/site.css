@@ -407,6 +407,7 @@ html[data-theme="dark"] .mx-cell.fail { background: #F43F5E; border: 1px solid r
 .prose blockquote { margin: 1.4em 0; padding: 4px 18px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--ink); font-style: italic; }
 .prose hr { border: none; border-top: 1px solid var(--hairline); margin: 2.4em 0; }
 .prose pre { background: var(--code-bg); color: #E2E8F0; padding: 14px 16px; border-radius: var(--r-sm); overflow-x: auto; font-size: 13px; }
+.prose .code-card pre.code { margin: 0; padding: 16px 18px; border-radius: 0; font-size: 12.5px; }
 .prose pre code { background: none; border: none; padding: 0; color: inherit; }
 .math-block { overflow-x: auto; margin: 1.2em 0; }
 

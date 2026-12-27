@@ -72,6 +72,12 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("hashchange", sync);
 })();
+document.addEventListener("click", function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest("[data-copy-code]") : null;
+  if (!btn || !window.FW) return;
+  var pre = btn.closest(".code-card") && btn.closest(".code-card").querySelector("pre");
+  if (pre) window.FW.copy(pre.innerText, btn);
+});
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"

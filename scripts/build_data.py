@@ -169,11 +169,33 @@ def md_to_html(md):
             out.append('<div class="math-block">$$' + html.escape("\n".join(buf)) + "$$</div>")
             i = j + 1; continue
         if ln.startswith("```"):
-            flush(); j = i + 1; buf = []
+            flush()
+            info = ln[3:].strip()
+            j = i + 1; buf = []
             while j < len(lines) and not lines[j].startswith("```"):
                 buf.append(lines[j]); j += 1
-            out.append("<pre><code>" + html.escape("\n".join(buf)) + "</code></pre>")
+            code_html = html.escape("\n".join(buf))
+            tm = re.search(r'title="([^"]+)"', info)
+            has_copy = bool(re.search(r'\bcopy\b', info))
+            if tm or has_copy:
+                label = html.escape(tm.group(1) if tm else (info.split()[0].upper() if info else "CODE"))
+                btn = '<button type="button" class="copy-btn" data-copy-code>Copy</button>' if has_copy else ""
+                out.append(f'<div class="code-card" style="margin:1.3em 0"><div class="code-bar"><span class="label">{label}</span>{btn}</div><pre class="code">{code_html}</pre></div>')
+            else:
+                out.append("<pre><code>" + code_html + "</code></pre>")
             i = j + 1; continue
+        if ln.startswith("|") and i + 1 < len(lines) and re.match(r"^\|\s*[-:]+", lines[i + 1]):
+            flush()
+            def split_row(r):
+                return [c.strip() for c in r.strip().strip("|").split("|")]
+            head = split_row(ln)
+            j = i + 2; rows = []
+            while j < len(lines) and lines[j].startswith("|"):
+                rows.append(split_row(lines[j])); j += 1
+            th = "".join(f"<th>{inline(c)}</th>" for c in head)
+            tb = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows)
+            out.append(f'<div class="table-wrap" style="margin:1.3em 0"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
+            i = j; continue
         h = re.match(r"^(#{1,4})\s+(.*)", ln)
         if h:
             flush(); lvl = max(2, min(4, len(h.group(1))))
@@ -211,6 +233,13 @@ BLOG_SOURCES = [
         "summary": "What makes a FrontierWork task good, what makes it genuinely hard, and how graders avoid both shortcuts and false rejections.",
     },
     {
+        "slug": "track-b-guide",
+        "local": "scripts/posts/track-b-guide.md",
+        "date": "2026-12-27",
+        "category": "Guide",
+        "summary": "How domain experts hand off a real project and plain-language acceptance criteria under Track B—no Docker, GitHub, or grading scripts required.",
+    },
+    {
         "slug": "lite-split",
         "source": "lite/README.md",
         "category": "Benchmark",
@@ -237,7 +266,15 @@ def build_blog():
         if entry.is_dir() and entry.name not in valid_slugs:
             shutil.rmtree(entry)
     for b in BLOG_SOURCES:
-        md = fetch(f"{RAW}/{b['source']}")
+        if b.get("local"):
+            md = (ROOT / b["local"]).read_text()
+            date = b.get("date", "")
+            src_html = ""
+        else:
+            md = fetch(f"{RAW}/{b['source']}")
+            date = first_commit_date(b["source"])
+            src_url = f"https://github.com/{REPO}/blob/main/{b['source']}"
+            src_html = f'<a href="{src_url}" target="_blank" rel="noopener">source: {html.escape(b["source"])} ↗</a>'
         md = re.sub(r"<!--.*?-->", "", md, flags=re.S).strip()
         title_m = re.match(r"^#\s+(.*)", md)
         title = title_m.group(1).strip() if title_m else b["slug"]
@@ -248,10 +285,10 @@ def build_blog():
                 "\n\n## References\n\n1. Ivan Bercovich. *Good Benchmarks*. [arXiv:2607.12217](https://arxiv.org/abs/2607.12217), 2026.\n",
                 body,
             )
-        date = first_commit_date(b["source"])
         words = len(re.findall(r"\w+", body))
-        post = {**b, "title": title, "date": date, "minutes": max(1, round(words / 230)),
-                "url": f"blog/{b['slug']}/"}
+        post = {k: v for k, v in b.items() if k != "local"}
+        post.update({"title": title, "date": date, "minutes": max(1, round(words / 230)),
+                     "url": f"blog/{b['slug']}/"})
         body_html = md_to_html(body)
         headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         if len(headings) >= 2:
@@ -269,8 +306,7 @@ def build_blog():
                    .replace("{{CATEGORY}}", html.escape(b["category"]))
                    .replace("{{DATE}}", date)
                    .replace("{{MINUTES}}", str(post["minutes"]))
-                   .replace("{{SOURCE_URL}}", f"https://github.com/{REPO}/blob/main/{b['source']}")
-                   .replace("{{SOURCE}}", b["source"])
+                   .replace("{{SOURCE_HTML}}", src_html)
                    .replace("{{WRAP_CLASS}}", wrap_cls)
                    .replace("{{TOC}}", toc_html)
                    .replace("{{BODY}}", body_html))
