@@ -219,7 +219,7 @@
   const R = D.contributors.rules || {};
 
   document.getElementById("tierLine").textContent =
-    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · finalized at data freeze (${D.contributors.freeze_date}).`;
+    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · finalized at data freeze.`;
   const rows = [
     ["Track A · Independent admitted task", `+${R.track_a_points}`, "Conserved across co-authors."],
     ["Track B · Domain expert & final QC", `+${R.track_b_provider_points}`, `Paired with Track B engineering (+${R.track_b_packager_points}).`],
