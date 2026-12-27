@@ -140,7 +140,7 @@ def inline(s):
 
 
 def link(href):
-    if href.startswith(("http://", "https://", "#", "mailto:")):
+    if href.startswith(("http://", "https://", "#", "mailto:", "./", "../", "/")):
         return href
     return f"https://github.com/{REPO}/blob/main/{href}"
 

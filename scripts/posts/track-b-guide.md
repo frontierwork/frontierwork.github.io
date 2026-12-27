@@ -30,7 +30,7 @@ Write criteria the way you actually review a colleague's delivery: *what makes y
 2. **What must not break:** Existing functions, files, interfaces, linked formulas, or prior results that must stay intact.
 3. **Unstated domain baselines:** Standard professional rules any competent practitioner upholds, plus pre-existing project defects that must be fixed rather than ignored.
 
-Keep every condition objectively checkable—existing tests passing, ERC/DRC or rule checks, valid numeric ranges, or expected states—rather than demanding bit-for-bit agreement with your reference files. Do not lock down new filenames or internal style unless the request or existing project expects them.
+Keep every condition objectively checkable—existing tests passing, ERC/DRC or rule checks, valid numeric ranges, or expected states—rather than demanding bit-for-bit agreement with your reference files. Every requirement must be knowable from the request, the existing workspace, or standard field practice; never turn unstated personal preferences, arbitrary filenames, or internal style into hard checks.
 
 If you are not sure how to structure your criteria, check four questions in order:
 
@@ -54,16 +54,16 @@ Before sharing, strip personal data, credentials, internal hostnames, and unlice
 
 ### Item 1: Project Files (Option A or B)
 
-Pack your project in either layout below. If the project lives in Git, you can also share the repository and name the before/after commits.
+Pack your project in either layout below (sharing your finished `after/` folder is strongly recommended so your paired engineer can verify the reference run directly; if you only kept `before/` or use Git, mention it and share the before/after commits if available).
 
 ```text title="PROJECT LAYOUT · OPTION A OR B"
-# Option A: You kept the pre-change state (recommended)
+# Option A: Pre-change and finished versions (recommended)
 <task-name>/
 ├── before/   # Full project directory before your work (leave as-is)
 ├── after/    # Full finished project directory
 └── task.md   # Brief below — NEVER place inside before/ or after/
 
-# Option B: You only kept the finished version
+# Option B: Finished version only
 <task-name>/
 ├── after/    # Full finished project directory (keep surrounding configs/files)
 └── task.md   # Include "Starting-State Notes" so we can reconstruct before/
@@ -76,13 +76,16 @@ Copy and fill out this template (or share it as a separate doc). **Never place `
 ```markdown title="TASK.MD TEMPLATE" copy
 # <task-name>
 - Field / domain:
+- Origin & license: research / industry · (own work / OSS license / owner clearance)
 - Contributor name:
-- Email:
 - Affiliation:
+- Contact email (private, maintainer contact only):
+- Public profile URL (GitHub / ORCID / homepage, optional):
 - Software & versions:
+- Entrypoint & runtime notes: (command/UI steps to run the project; note any large files, env vars, local services, or GPU/API dependencies)
 - Human effort: Hours / Days / Weeks
-- Files provided: Option A (before + after) / Option B (after only)
-- Desensitization & consent: Credentials, personal data, and unlicensed files removed; cleared for FrontierWork evaluation (notes: )
+- Files provided: Option A (before + after) / Option B (after only) / before only
+- Desensitization & consent: Credentials, personal data, and unlicensed files removed; cleared for FrontierWork evaluation (changes made: )
 
 ## Background
 (2–3 sentences on what the project does, why this work happened, and its provenance—commit log, change order, or reviewer request.)
@@ -95,9 +98,11 @@ Copy and fill out this template (or share it as a separate doc). **Never place `
 - State of the project before you started:
 
 ## Acceptance Criteria
-- Requested goals (what counts as done):
+- Requested goals (what counts as done, with allowed numeric ranges & where to read them):
 - What must not break (regressions that trigger rejection):
 - Unstated domain baselines (field conventions or pre-existing bugs):
+- Other valid approaches you would also accept (optional):
+- Common shortcuts or mistakes you would reject (optional):
 ```
 
 ## 5. After Handoff and Final QC
@@ -120,4 +125,4 @@ When packaging finishes, you receive a plain-language summary of the acceptance 
 2. **Criteria table:** Would you reject a delivery whenever any row fails—and is any important rejection reason missing?
 3. **Test-case results:** Would you accept every passing case, and reject every failing case for the exact reasons listed?
 
-**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC and a maintainer merges the task, it joins FrontierWork and counts toward your contributor credits.
+**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC and a maintainer merges the task into the flagship split, it joins FrontierWork and counts toward your contributor credits. If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.
