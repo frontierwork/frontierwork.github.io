@@ -20,11 +20,11 @@ This roadmap tracks website capabilities that are intentionally deferred until u
 
 ## 2. v1.0 Interactive Leaderboard & Row-Click Inspector Drawer
 
-- **Status:** Blocked on v1.0 data freeze (`2027-01-31`) and standardized evaluation runs
+- **Status:** Blocked on v0.1 data freeze (`2027-02-28`) and standardized evaluation runs
 - **Reference inspiration:** Terminal-Bench 2.0 (`Table | Chart | Breakdown` + row detail panel), SWE-bench, ARC Prize (Score vs. Cost Pareto frontier), Epoch AI
 - **Why deferred:** By policy, no provisional or model trial numbers appear anywhere on the public website prior to the v1.0 benchmark freeze and full standardized Harbor evaluations.
 - **Prerequisites:**
-  - Data freeze on `2027-01-31`.
+  - Data freeze on `2027-02-28`.
   - Standardized multi-model evaluation results (pass@1, 95% CI, average cost / tokens, agent scaffold, Harbor version, evaluation date) exported to a structured JSON artifact (e.g., `assets/data/leaderboard-v1.json`).
 - **Implementation touchpoints:**
   - Replace the pre-freeze callout in `leaderboard/index.html` with a tabbed view (`Table` | `Pareto: Pass Rate vs. Cost` | `Domain Breakdown`) plus filter chips (`All` | `Desktop` | `Shell` | `Flagship` | `Lite`).

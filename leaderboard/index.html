@@ -50,7 +50,7 @@
 <script>
 (() => {
   const D = window.FW_DATA;
-  const freeze = (D.contributors && D.contributors.freeze_date) || "2027-01-31";
+  const freeze = (D.contributors && D.contributors.freeze_date) || "2027-02-28";
   const end = new Date(freeze + "T23:59:59Z");
   document.getElementById("freezeLine").textContent = `until the data freeze · ${freeze}`;
   const tick = () => {

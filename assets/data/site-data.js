@@ -6803,7 +6803,7 @@ window.FW_DATA = {
    "core_threshold": 40.0,
    "contributor_threshold": 12.0
   },
-  "freeze_date": "2027-01-31"
+  "freeze_date": "2027-02-28"
  },
  "posts": [
   {

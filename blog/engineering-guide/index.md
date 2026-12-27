@@ -126,7 +126,9 @@ Follow the GitHub Flow branching and landing rules in [AGENTS.md](AGENTS.md#bran
 
 ## Credits and authorship
 
-FrontierWork 0.1 (data freeze: **2027-01-31**) tracks paper authorship using a **10-point conservation system** per admitted task. Live standings and the task ledger are maintained automatically in [CONTRIBUTORS.md](CONTRIBUTORS.md) from `contributors.toml` and each admitted task's `[metadata.credits]` section.
+FrontierWork 0.1 (data freeze: **2027-02-28**) tracks paper authorship using a **10-point conservation system** per admitted task. Live standings and the task ledger are maintained automatically in [CONTRIBUTORS.md](CONTRIBUTORS.md) from `contributors.toml` and each admitted task's `[metadata.credits]` section.
+
+**Credit is finalized at dataset freeze based on tasks included in the release — not at PR merge.** Before each release freeze, active tasks under `tasks/` are re-evaluated against current frontier models; if a merged task has become saturated by freeze time, its authors may upgrade its difficulty before the freeze or let it move cleanly to `lite/` (`0` co-authorship points, credited under Acknowledgements). Once a task ships in an official release, attribution in `CITATION.cff` is append-only and permanent.
 
 | Contribution | Points | Notes |
 |---|---:|---|

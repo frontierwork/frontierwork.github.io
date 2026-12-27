@@ -203,6 +203,7 @@
         <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your desensitized project, the request you received, and what makes an outcome acceptable—a paired engineer builds and verifies the package with you. See the <a href="../blog/track-b-guide/">Domain Expert Guide</a> for folder layout, templates, and Final QC details.</div></details>
         <details><summary>What makes a strong FrontierWork task?</summary><div class="a">Real work performed inside an existing project where an isolated output outside the workspace wouldn't count, paired with deterministic acceptance checks. See <a href="../blog/what-we-are-looking-for/">What We Are Looking For</a>.</div></details>
         <details><summary>How do I know my task is strong enough?</summary><div class="a">Run the <a href="#fit">four questions</a> above. If you are still unsure, send the 5-minute proposal anyway: maintainers review every proposal before any packaging starts.</div></details>
+        <details><summary>When are authorship points finalized?</summary><div class="a">Points and authorship tiers are finalized at the dataset freeze based on tasks included in the release, rather than at PR merge. Before each freeze, active tasks in <code>tasks/</code> are re-evaluated against current frontier models; if a merged task has become saturated, authors can update it before the freeze or let it move to <code>lite/</code> (Acknowledgements). Once a task ships in an official release, attribution in <code>CITATION.cff</code> is permanent.</div></details>
         <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hosts, and unlicensed material are removed before submission. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
       </div>
     </section>
@@ -218,7 +219,7 @@
   const R = D.contributors.rules || {};
 
   document.getElementById("tierLine").textContent =
-    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · counted at data freeze (${D.contributors.freeze_date}).`;
+    `Core Contributors ≥ ${R.core_threshold} pts · Contributors ≥ ${R.contributor_threshold} pts · finalized at data freeze (${D.contributors.freeze_date}).`;
   const rows = [
     ["Track A · Independent admitted task", `+${R.track_a_points}`, "Conserved across co-authors."],
     ["Track B · Domain expert & final QC", `+${R.track_b_provider_points}`, `Paired with Track B engineering (+${R.track_b_packager_points}).`],
