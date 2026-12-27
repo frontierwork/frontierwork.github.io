@@ -2,7 +2,7 @@
 
 This guide is for domain experts contributing through **Track B**—and anyone checking whether a real piece of work fits FrontierWork. You do not need GitHub, Docker, or grading scripts. Share your desensitized project files and plain-language acceptance criteria; a paired engineer handles the container, automated checks, and verification controls.
 
-*Comfortable with Docker and Git and want to open a pull request yourself (Track A)? Go straight to the [Engineering Guide](CONTRIBUTING.md).*
+*Comfortable with Docker and Git and want to open a pull request yourself (Track A)? Go straight to the [Engineering Guide](../engineering-guide/).*
 
 ## 1. Is Your Work a Fit?
 

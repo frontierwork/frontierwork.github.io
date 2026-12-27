@@ -140,6 +140,8 @@ def inline(s):
 
 
 def link(href):
+    if href == "WHAT_WE_ARE_LOOKING_FOR.md":
+        return "../what-we-are-looking-for/"
     if href.startswith(("http://", "https://", "#", "mailto:", "./", "../", "/")):
         return href
     return f"https://github.com/{REPO}/blob/main/{href}"
@@ -176,9 +178,10 @@ def md_to_html(md):
                 buf.append(lines[j]); j += 1
             code_html = html.escape("\n".join(buf))
             tm = re.search(r'title="([^"]+)"', info)
-            has_copy = bool(re.search(r'\bcopy\b', info))
+            lang = info.split()[0].lower() if info else ""
+            has_copy = bool(re.search(r'\bcopy\b', info)) or lang in ("bash", "sh", "shell")
             if tm or has_copy:
-                label = html.escape(tm.group(1) if tm else (info.split()[0].upper() if info else "CODE"))
+                label = html.escape(tm.group(1) if tm else (lang.upper() if lang else "CODE"))
                 btn = '<button type="button" class="copy-btn" data-copy-code>Copy</button>' if has_copy else ""
                 out.append(f'<div class="code-card" style="margin:1.3em 0"><div class="code-bar"><span class="label">{label}</span>{btn}</div><pre class="code">{code_html}</pre></div>')
             else:
@@ -240,6 +243,13 @@ BLOG_SOURCES = [
         "summary": "How domain experts hand off a real project and plain-language acceptance criteria under Track B—no Docker, GitHub, or grading scripts required.",
     },
     {
+        "slug": "engineering-guide",
+        "source": "CONTRIBUTING.md",
+        "title": "Engineering Guide: Packaging & Submitting a Task",
+        "category": "Guide",
+        "summary": "End-to-end reference for Track A contributors: packaging a Harbor environment, verifying controls locally, pushing task data to Hugging Face, and opening a pull request.",
+    },
+    {
         "slug": "lite-split",
         "source": "lite/README.md",
         "category": "Benchmark",
@@ -277,7 +287,7 @@ def build_blog():
             src_html = f'<a href="{src_url}" target="_blank" rel="noopener">source: {html.escape(b["source"])} ↗</a>'
         md = re.sub(r"<!--.*?-->", "", md, flags=re.S).strip()
         title_m = re.match(r"^#\s+(.*)", md)
-        title = title_m.group(1).strip() if title_m else b["slug"]
+        title = b.get("title") or (title_m.group(1).strip() if title_m else b["slug"])
         body = md[title_m.end():] if title_m else md
         if b["slug"] == "what-we-are-looking-for":
             body = re.sub(
