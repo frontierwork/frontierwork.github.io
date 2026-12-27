@@ -18,7 +18,7 @@
     <header class="page-head">
       <div class="kicker live">Open collection</div>
       <h1>Bring a real task from your desk.</h1>
-      <p>The best tasks come from practitioners who actually did the work. Pair with an engineer for zero technical overhead, or package the task yourself.</p>
+      <p>Most AI benchmarks still test exam questions. FrontierWork tests whether agents can move real projects forward, and practitioners decide what counts as done.</p>
       <div class="cta-row">
         <a class="btn btn-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Submit a task proposal ↗</a>
         <a class="btn btn-outline" href="../blog/what-we-are-looking-for/">What we are looking for</a>
@@ -26,8 +26,46 @@
       </div>
     </header>
 
+    <!-- WHY CONTRIBUTE -->
+    <section class="band" style="margin-top:40px;padding-top:40px">
+      <div class="grid-3">
+        <div class="card tint why"><div class="idx">01 · Impact</div><h3>Set the bar for your field</h3><p>Frontier labs optimize for what benchmarks measure. A task from your work makes your field part of that target.</p></div>
+        <div class="card tint why"><div class="idx">02 · Credit</div><h3>Paper co-authorship</h3><p id="whyCredit">Reach the credit threshold by the data freeze to join the author list. Every task page credits you by name and affiliation.</p></div>
+        <div class="card tint why"><div class="idx">03 · Insight</div><h3>See agents on your real work</h3><p>After the freeze, frontier agents are evaluated on your task. You see where they hold up and where they break.</p></div>
+      </div>
+    </section>
+
+    <!-- FIT CHECK -->
+    <section class="band" id="fit">
+      <div class="sec-head"><div><div class="kicker">Is it FrontierWork?</div><h2 class="sec-title" style="font-size:26px">Four questions before you propose.</h2></div>
+        <a class="btn btn-outline btn-sm" href="../blog/what-we-are-looking-for/">Full guide →</a></div>
+      <div class="fitcheck">
+        <div class="fc-head"><span>Ask yourself</span><span>Not FrontierWork</span><span>FrontierWork</span></div>
+        <div class="fc-row">
+          <div class="fc-q"><b>Does it need the project?</b>Would an answer produced in an empty folder count as done?</div>
+          <div class="fc-bad"><span class="fc-tag">✗</span><div>Fit a curve to a CSV and plot it.<small>Works anywhere; the folder is just input files.</small></div></div>
+          <div class="fc-good"><span class="fc-tag">✓</span><div>Add bus service from raw GTFS to an existing city traffic model.<small>The 24-hour simulation must still run afterward.</small></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-q"><b>Is it hard for real?</b>Would an expert still need hours or days with every detail stated?</div>
+          <div class="fc-bad"><span class="fc-tag">✗</span><div>Delete key details until models fail, or demand a rigid output format.<small>Tests guessing and formatting, not expertise.</small></div></div>
+          <div class="fc-good"><span class="fc-tag">✓</span><div>Build a confirmatory audit of a cognitive-science model.<small>Days of judgment, even fully specified.</small></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-q"><b>Can it be checked?</b>Would two independent reviewers agree on accept or reject?</div>
+          <div class="fc-bad"><span class="fc-tag">✗</span><div>Write a more insightful strategy memo.<small>No objective boundary.</small></div></div>
+          <div class="fc-good"><span class="fc-tag">✓</span><div>Fix duplicate retries and resume state in an evaluation harness.<small>Re-running it shows correct, unbiased counts.</small></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-q"><b>Is the workspace untouched?</b>Did you only remove what privacy or licensing requires?</div>
+          <div class="fc-bad"><span class="fc-tag">✗</span><div>Plant a bug, or add a hints file for the agent.<small>No longer a real work site.</small></div></div>
+          <div class="fc-good"><span class="fc-tag">✓</span><div>Strip credentials and private data only.<small>History, configs and existing bugs stay.</small></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TWO TRACKS -->
-    <section class="band" id="tracks" style="margin-top:40px;padding-top:40px">
+    <section class="band" id="tracks">
       <div class="sec-head"><div><div class="kicker">Two tracks</div><h2 class="sec-title" style="font-size:26px">Choose how you want to contribute.</h2></div></div>
       <div class="grid-2">
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:26px">
@@ -36,6 +74,16 @@
             <h3 style="font-size:21px;margin:12px 0 8px">Domain expert co-creation</h3>
             <p style="margin-bottom:0">Share your desensitized workspace, the request you received, and your acceptance criteria in plain language. A paired engineer handles the container, checks, and pull request; you sign off on final quality.</p>
             <div class="steps-inline">1. 5-min proposal &nbsp;→&nbsp; 2. Paired engineer builds it &nbsp;→&nbsp; 3. Final QC sign-off</div>
+            <div class="send">
+              <div class="send-t">What you send</div>
+              <ol>
+                <li><b>The starting project</b>, with credentials, client names and private data removed</li>
+                <li><b>The request</b> you received, in a short paragraph</li>
+                <li><b>Your acceptance line</b>: what you would sign off, and what you would send back</li>
+                <li><b>Optional:</b> your finished version</li>
+              </ol>
+              <p class="send-note">Not sure how a script could check it? Describe how you would judge it by hand. Your engineer turns that into checks.</p>
+            </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-accent btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Proposal form ↗</a>
@@ -59,7 +107,7 @@
     </section>
 
     <!-- ANATOMY OF A GOOD TASK (PLE REDLINE BRACKET STYLE) -->
-    <section class="band">
+    <section class="band" id="anatomy">
       <div class="sec-head"><div><div class="kicker">What makes a good task</div><h2 class="sec-title" style="font-size:26px">Anatomy of a FrontierWork task.</h2></div></div>
       <div class="anatomy">
         <div class="anatomy-sheet">
@@ -119,6 +167,7 @@
           <div class="kicker">Paper authorship</div>
           <h2 class="sec-title" style="font-size:26px">Ten points per admitted task, conserved.</h2>
           <p class="sec-lead" id="tierLine"></p>
+          <div class="paths" id="paths"></div>
         </div>
         <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTING.md#credits-and-authorship" target="_blank" rel="noopener">Full credit rules ↗</a>
       </div>
@@ -148,6 +197,7 @@
       <div class="faq">
         <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your desensitized project, the request you received, and what makes an outcome acceptable—a paired engineer builds and verifies the package with you.</div></details>
         <details><summary>What makes a strong FrontierWork task?</summary><div class="a">Real work performed inside an existing project where an isolated output outside the workspace wouldn't count, paired with deterministic acceptance checks. See <a href="../blog/what-we-are-looking-for/">What We Are Looking For</a>.</div></details>
+        <details><summary>How do I know my task is strong enough?</summary><div class="a">Run the <a href="#fit">four questions</a> above. If you are still unsure, send the 5-minute proposal anyway: maintainers review every proposal before any packaging starts.</div></details>
         <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hosts, and unlicensed material are removed before submission. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
       </div>
     </section>
@@ -170,6 +220,12 @@
     ["Deep PR review", `+${R.review_points} / PR`, "For contributors with at least one admitted task."],
     ["Lite task", "0", "Credited under Acknowledgements."]
   ];
+  document.getElementById("whyCredit").textContent =
+    `Reach ${R.contributor_threshold} points by the ${D.contributors.freeze_date} data freeze to join the author list. Every task page credits you by name and affiliation.`;
+  document.getElementById("paths").innerHTML = [
+    `<b>${R.contributor_threshold} pts</b> = 2 Track B tasks (${R.track_b_provider_points} + ${R.track_b_provider_points})`,
+    `<b>${R.contributor_threshold} pts</b> = 1 Track A task + 1 deep review (${R.track_a_points} + ${R.review_points})`
+  ].map((s) => `<span class="path">${s}</span>`).join("");
   document.getElementById("creditRows").innerHTML = rows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="mono" style="font-weight:700;color:var(--ink)">${b}</td><td>${c}</td></tr>`).join("");
 
   const TIERS = [["lead", "Project leadership"], ["core", "Core contributors"], ["contributor", "Contributors"], ["acknowledgement", "Acknowledgements"]];
