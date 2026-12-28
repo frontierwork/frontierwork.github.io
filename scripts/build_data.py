@@ -24,7 +24,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = "frontierwork/frontierwork"
-RAW = f"https://raw.githubusercontent.com/{REPO}/main"
+REF = os.environ.get("FW_SOURCE_REF", "main")
+RAW = f"https://raw.githubusercontent.com/{REPO}/{REF}"
 API = f"https://api.github.com/repos/{REPO}"
 ROOT = Path(__file__).resolve().parent.parent
 
