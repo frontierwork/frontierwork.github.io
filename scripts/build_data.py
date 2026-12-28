@@ -250,10 +250,17 @@ BLOG_SOURCES = [
     },
     {
         "slug": "engineering-guide",
-        "source": "CONTRIBUTING.md",
-        "title": "Engineering Guide: Packaging & Submitting a Task",
+        "local": "scripts/posts/engineering-guide.md",
+        "date": "2026-12-28",
         "category": "Guide",
-        "summary": "End-to-end reference for Track A contributors: packaging a Harbor environment, verifying controls locally, pushing task data to Hugging Face, and opening a pull request.",
+        "summary": "End-to-end Track A runbook for engineers and coding agents: scaffolding, Harbor verification, Hugging Face data sync, PR gates, and real pitfalls from past reviews.",
+    },
+    {
+        "slug": "credits-and-authorship",
+        "local": "scripts/posts/credits-and-authorship.md",
+        "date": "2026-12-28",
+        "category": "Policy",
+        "summary": "How FrontierWork tracks contribution credits, settles paper authorship and descending author order at data freeze, and manages invited engineering and review roles.",
     },
     {
         "slug": "lite-split",

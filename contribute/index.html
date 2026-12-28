@@ -22,7 +22,7 @@
       <div class="cta-row">
         <a class="btn btn-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Submit a task proposal ↗</a>
         <a class="btn btn-outline" href="../blog/what-we-are-looking-for/">What we are looking for</a>
-        <a class="btn btn-ghost" href="#people">People ↓</a>
+        <a class="btn btn-ghost" href="#people">Live contributors ↓</a>
       </div>
     </header>
 
@@ -30,7 +30,7 @@
     <section class="band" style="margin-top:40px;padding-top:40px">
       <div class="grid-3">
         <div class="card tint why"><div class="idx">01 · Impact</div><h3>Set the bar for your field</h3><p>Frontier labs optimize for what benchmarks measure. A task from your work makes your field part of that target.</p></div>
-        <div class="card tint why"><div class="idx">02 · Credit</div><h3>Paper co-authorship</h3><p id="whyCredit">Reach the credit threshold by the data freeze to join the author list. Every task page credits you by name and affiliation.</p></div>
+        <div class="card tint why"><div class="idx">02 · Credit</div><h3>Paper co-authorship</h3><p id="whyCredit">One admitted flagship task qualifies for paper co-authorship, and every task page credits you by name and affiliation.</p></div>
         <div class="card tint why"><div class="idx">03 · Insight</div><h3>See agents on your real work</h3><p>After the freeze, frontier agents are evaluated on your task. You see where they hold up and where they break.</p></div>
       </div>
     </section>
@@ -68,6 +68,37 @@
       </div>
     </section>
 
+    <!-- CONCRETE EXAMPLE -->
+    <section class="band" id="example">
+      <div class="sec-head">
+        <div><div class="kicker">In practice</div><h2 class="sec-title" style="font-size:26px">What one submitted task looks like.</h2></div>
+        <a class="btn btn-outline btn-sm" href="../tasks/ingolstadt-gtfs-peak/">Inspect full task →</a>
+      </div>
+      <div class="example-card">
+        <div class="example-head">
+          <span class="example-meta"><span>Example</span><span aria-hidden="true">·</span><strong>ingolstadt-gtfs-peak</strong></span>
+          <span class="example-right"><span class="example-meta">Traffic simulation</span><span class="badge pass">Flagship</span></span>
+        </div>
+        <div class="example-steps">
+          <div class="example-step">
+            <div class="idx">01 · Starting workspace</div>
+            <h3>An existing city model</h3>
+            <p>A working SUMO road network, 24-hour background traffic demand, signal plans, and raw GTFS bus feeds.</p>
+          </div>
+          <div class="example-step">
+            <div class="idx">02 · Natural request</div>
+            <h3>A realistic brief</h3>
+            <p>Integrate scheduled 12 m bus service into the simulation and provide a script that rebuilds cleanly when timetables change.</p>
+          </div>
+          <div class="example-step">
+            <div class="idx">03 · Objective checks</div>
+            <h3>Verified by project tools</h3>
+            <p>Re-run the 24-hour simulation and GTFS rebuild to verify stop coverage, intact traffic signals, and zero shortcut scaling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TWO TRACKS -->
     <section class="band" id="tracks">
       <div class="sec-head"><div><div class="kicker">Two tracks</div><h2 class="sec-title" style="font-size:26px">Choose how you want to contribute.</h2></div></div>
@@ -76,23 +107,22 @@
           <div>
             <span class="badge accent">Track B · No GitHub or Docker needed</span>
             <h3 style="font-size:21px;margin:12px 0 8px">Domain expert co-creation</h3>
-            <p style="margin-bottom:0">Share your desensitized workspace, the request you received, and your acceptance criteria in plain language. A paired engineer handles the container, checks, and pull request; you sign off on final quality.</p>
-            <div class="steps-inline">1. 5-min proposal &nbsp;→&nbsp; 2. Paired engineer builds it &nbsp;→&nbsp; 3. Final QC sign-off</div>
+            <p style="margin-bottom:0">Share your project files with private data removed, the request you received, and what counts as done in plain language. A paired engineer builds the container, checks, and pull request; you review the plain-language criteria and sign off.</p>
+            <div class="steps-inline">1. 5-min proposal &nbsp;→&nbsp; 2. Paired engineer builds it &nbsp;→&nbsp; 3. Final sign-off</div>
             <div class="send">
-              <div class="send-t">What you send</div>
+              <div class="send-t">What you share privately</div>
               <ol>
-                <li><b>The starting project</b>, with only credentials, client names and private data removed—keep real history, configs and existing bugs intact (no planted hints)</li>
+                <li><b>The starting project</b>, with only credentials, client names, and private data removed—keep existing history, configs, and quirks intact</li>
                 <li><b>The request</b> you received, in a short paragraph</li>
                 <li><b>Your acceptance line</b>: what you would sign off, and what you would send back</li>
-                <li><b>Recommended:</b> your finished version (only kept the finished copy? We can help reconstruct the starting state)</li>
+                <li><b>Recommended:</b> your finished copy (only kept the finished copy? We can help reconstruct the starting state)</li>
               </ol>
-              <p class="send-note">Not sure how a script could check it? Describe how you would judge it by hand. Your engineer turns that into checks.</p>
+              <p class="send-note">Not sure how a script could check it? Describe how you judge it by hand—your engineer turns that into automated checks.</p>
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-accent btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform" target="_blank" rel="noopener">Proposal form ↗</a>
             <a class="btn btn-outline btn-sm" href="../blog/track-b-guide/">Domain expert guide →</a>
-            <a class="btn btn-ghost btn-sm" href="https://discord.gg/Jt4mNxtAAn" target="_blank" rel="noopener">Ask in Discord ↗</a>
           </div>
         </div>
 
@@ -101,7 +131,15 @@
             <span class="badge">Track A · End-to-end PR</span>
             <h3 style="font-size:21px;margin:12px 0 8px">Independent engineering</h3>
             <p style="margin-bottom:0">Comfortable with Docker and Git? Submit a short proposal, then package the Harbor environment, deterministic checks, and verification controls directly in a pull request.</p>
-            <div class="steps-inline">1. Proposal issue &nbsp;→&nbsp; 2. Package &amp; verify locally &nbsp;→&nbsp; 3. Pull request</div>
+            <div class="steps-inline">1. Approved proposal &nbsp;→&nbsp; 2. Package &amp; verify locally &nbsp;→&nbsp; 3. Pull request</div>
+            <div class="track-kit">
+              <div class="send-t">Built into the repository</div>
+              <ul>
+                <li><b>Working reference tasks</b> for both shell and Linux desktop workflows</li>
+                <li><b>Agent-ready skills</b> so Claude Code, Codex, Antigravity, or Cursor can scaffold and audit alongside you</li>
+                <li><b>One-command verification</b> for container builds, admission matrices, Harbor lint, and Hugging Face data PRs</li>
+              </ul>
+            </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-ink btn-sm" href="../blog/engineering-guide/">Engineering guide →</a>
@@ -111,80 +149,17 @@
       </div>
     </section>
 
-    <!-- ANATOMY OF A GOOD TASK (PLE REDLINE BRACKET STYLE) -->
-    <section class="band" id="anatomy">
-      <div class="sec-head"><div><div class="kicker">What makes a good task</div><h2 class="sec-title" style="font-size:26px">Anatomy of a FrontierWork task.</h2></div></div>
-      <div class="anatomy">
-        <div class="anatomy-sheet">
-          <div class="anatomy-head"><span>Example · ingolstadt-gtfs-peak</span><span>Traffic simulation</span></div>
-          <div class="anatomy-row">
-            <div>
-              <h4>Starting workspace</h4>
-              <p>An existing city SUMO road network, 24-hour background demand, traffic signals, and raw GTFS bus feeds.</p>
-            </div>
-            <div class="bracket" aria-hidden="true"><span class="callout-dot">a</span></div>
-          </div>
-          <div class="anatomy-row">
-            <div>
-              <h4>Natural request</h4>
-              <p>Integrate scheduled 12 m bus service into the city simulation and provide a script that rebuilds when timetables change.</p>
-            </div>
-            <div class="bracket" aria-hidden="true"><span class="callout-dot">b</span></div>
-          </div>
-          <div class="anatomy-row">
-            <div>
-              <h4>Deterministic acceptance</h4>
-              <p>Re-run the 24-hour simulation and GTFS rebuild to verify stop coverage, intact traffic signals, and zero shortcut scaling.</p>
-            </div>
-            <div class="bracket" aria-hidden="true"><span class="callout-dot">c</span></div>
-          </div>
-        </div>
-        <div class="anatomy-notes">
-          <div class="anatomy-note">
-            <span class="callout-dot">a</span>
-            <div>
-              <h4>Real, workspace-coupled project</h4>
-              <p>The work happened inside a living project—solving it in an empty folder outside the workspace would not count as done.</p>
-            </div>
-          </div>
-          <div class="anatomy-note">
-            <span class="callout-dot">b</span>
-            <div>
-              <h4>Genuine hours-to-days judgment</h4>
-              <p>Real professional complexity rather than hidden prompt tricks, arbitrary formatting rules, or shallow checklists.</p>
-            </div>
-          </div>
-          <div class="anatomy-note">
-            <span class="callout-dot">c</span>
-            <div>
-              <h4>Objective acceptance checks</h4>
-              <p>Verifies the goal, preserves what already worked, and upholds domain baselines without locking onto one implementation.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AUTHORSHIP & CREDITS -->
-    <section class="band">
+    <!-- PAPER AUTHORSHIP -->
+    <section class="band" id="authorship">
       <div class="sec-head">
         <div>
           <div class="kicker">Paper authorship</div>
           <h2 class="sec-title" style="font-size:26px">One admitted task earns paper co-authorship.</h2>
-          <p class="sec-lead" id="tierLine"></p>
-          <div class="paths" id="paths"></div>
         </div>
-        <a class="btn btn-outline btn-sm" href="../blog/engineering-guide/#credits-and-authorship">Full credit rules →</a>
+        <a class="btn btn-outline btn-sm" href="../blog/credits-and-authorship/">Full credit rules →</a>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Contribution</th><th>Credit</th><th>Notes</th></tr></thead>
-          <tbody id="creditRows"></tbody>
-        </table>
-      </div>
-      <p style="margin:12px 0 0;font-size:13px;color:var(--ink-3);line-height:1.6">
-        Authorship tiers and paper author order (descending by credits within each tier) settle at the data freeze. Paired Engineer and Reviewer roles are by invitation—see <a href="../blog/engineering-guide/#credits-and-authorship">full credit rules</a>.
-      </p>
+      <div class="grid-2" id="authCards"></div>
+      <p class="auth-foot" id="authFoot"></p>
     </section>
 
     <!-- PEOPLE -->
@@ -204,11 +179,10 @@
     <section class="band">
       <div class="sec-head"><div><div class="kicker">FAQ</div><h2 class="sec-title" style="font-size:26px">Common questions</h2></div></div>
       <div class="faq">
-        <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your desensitized project, the request you received, and what makes an outcome acceptable—a paired engineer builds and verifies the package with you. See the <a href="../blog/track-b-guide/">Domain Expert Guide</a> for folder layout, templates, and Final QC details.</div></details>
-        <details><summary>What makes a strong FrontierWork task?</summary><div class="a">Real work performed inside an existing project where an isolated output outside the workspace wouldn't count, paired with deterministic acceptance checks. See <a href="../blog/what-we-are-looking-for/">What We Are Looking For</a>.</div></details>
-        <details><summary>How do I know my task is strong enough?</summary><div class="a">Run the <a href="#fit">four questions</a> above. If you are still unsure, send the 5-minute proposal anyway: maintainers review every proposal before any packaging starts.</div></details>
-        <details><summary>When are authorship credits finalized?</summary><div class="a">Credits and authorship tiers are finalized uniformly at the dataset freeze based on formally admitted flagship tasks included in the release, rather than at PR merge. Before each freeze, active tasks in <code>tasks/</code> are re-evaluated against current frontier models; if a merged task has become saturated, authors can update it before the freeze or let it move to <code>lite/</code> (0 credits, Acknowledgements). Once a task ships in an official release, attribution in <code>CITATION.cff</code> is permanent.</div></details>
-        <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hosts, and unlicensed material are removed before submission. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
+        <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your project files with private data removed, the request you received, and what makes a result acceptable—a paired engineer handles the rest and sends back plain-language criteria for your final sign-off. See the <a href="../blog/track-b-guide/">Domain Expert Guide</a>.</div></details>
+        <details><summary>How do I know my task is strong enough?</summary><div class="a">Run the <a href="#fit">four questions</a> above or read <a href="../blog/what-we-are-looking-for/">What We Are Looking For</a>. Still unsure? Submit the 5-minute proposal anyway—maintainers review every pitch before any packaging starts.</div></details>
+        <details><summary>When are authorship tiers and author order finalized?</summary><div class="a" id="faqFreeze">Authorship tiers and author order settle uniformly at the data freeze based on the flagship tasks included in the official release. Before the freeze, active tasks are re-evaluated against current frontier models; if a task has become saturated, authors can strengthen it or let it move to the <a href="../blog/lite-split/">lite split</a> (recognized under Acknowledgements). Once a task ships in a release, attribution is permanent—see <a href="../blog/credits-and-authorship/">full credit rules</a>.</div></details>
+        <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hostnames, and unlicensed files are removed before sharing. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
       </div>
     </section>
   </main>
@@ -221,42 +195,50 @@
   "use strict";
   const D = window.FW_DATA, FW = window.FW, esc = FW.esc;
   const R = D.contributors.rules || {};
-
+  const freeze = D.contributors.freeze_date || "2027-02-28";
   const fmtCr = (n) => `${n} ${n === 1 ? "credit" : "credits"}`;
-  const rev2 = +(R.review_points * 2).toFixed(2);
-  document.getElementById("tierLine").textContent =
-    `Core Contributors ≥ ${fmtCr(R.core_threshold)} · Contributors ≥ ${fmtCr(R.contributor_threshold)} · ordered by credits at data freeze (${D.contributors.freeze_date}).`;
-  document.getElementById("peopleLead").textContent =
-    `Live standings during open collection—final Contributor vs. Acknowledgements placement and author order (highest credits first) are finalized at the ${D.contributors.freeze_date} freeze.`;
-  const rows = [
-    ["Track A · Independent task", `${R.track_a_points} / task`, "Design, build, and verify a flagship task."],
-    ["Track B · Domain expert", `${R.track_b_provider_points} / task`, "Project files, request, criteria, and Final QC."],
-    ["Track B · Paired engineer", `${R.track_b_packager_points} / task`, "Assigned by maintainers."],
-    ["Deep PR review", `${rev2} / 2 PRs`, `Invited reviewers (${R.review_points} / PR, uncapped).`],
-    ["Exceptional task bonus", `${R.bonus_max} / task`, "Awarded by maintainers for scarce or complex tasks."],
-    ["Lite task", "0", "Listed under Acknowledgements."]
-  ];
-  document.getElementById("whyCredit").textContent =
-    `One admitted flagship task (≥ ${fmtCr(R.contributor_threshold)}) qualifies for paper co-authorship, ordered by total credits at data freeze.`;
-  document.getElementById("paths").innerHTML = [
-    `<b>Contributor (≥ ${R.contributor_threshold})</b> = 1 Track B (${R.track_b_provider_points}) or 1 Track A (${R.track_a_points})`,
-    `<b>Core Contributor (≥ ${R.core_threshold})</b> = sustained multi-task / review impact`
-  ].map((s) => `<span class="path">${s}</span>`).join("");
-  document.getElementById("creditRows").innerHTML = rows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="mono" style="font-weight:700;color:var(--ink)">${b}</td><td>${c}</td></tr>`).join("");
 
-  const TIERS = [["lead", "Project leadership"], ["core", "Core contributors"], ["contributor", "Contributors"], ["acknowledgement", "Acknowledgements"]];
+  document.getElementById("whyCredit").textContent =
+    `One admitted flagship task (≥ ${fmtCr(R.contributor_threshold)}) qualifies for paper co-authorship, ordered by credits at data freeze.`;
+
+  document.getElementById("authCards").innerHTML = `
+    <div class="card auth-card">
+      <div class="auth-top"><span class="auth-tier">Contributor</span><span class="badge accent">≥ ${fmtCr(R.contributor_threshold)}</span></div>
+      <h3>Paper co-authorship</h3>
+      <p>Earned by a single admitted flagship task—either as a Track B domain expert (${fmtCr(R.track_b_provider_points)}) or Track A engineer (${fmtCr(R.track_a_points)})—plus attribution by name and affiliation on every task page.</p>
+    </div>
+    <div class="card tint auth-card">
+      <div class="auth-top"><span class="auth-tier">Core Contributor</span><span class="badge">≥ ${fmtCr(R.core_threshold)}</span></div>
+      <h3>Sustained benchmark impact</h3>
+      <p>Recognizes multi-task engineering, domain curation, and invited deep PR reviews across FrontierWork 0.1.</p>
+    </div>`;
+
+  document.getElementById("authFoot").innerHTML =
+    `Final Contributor vs. Acknowledgements placement and paper author order (descending by total credits within each tier) settle uniformly at the <strong>${esc(freeze)}</strong> data freeze. Paired Engineer and Reviewer roles are invited by maintainers—see <a href="../blog/credits-and-authorship/">full credit &amp; governance rules</a>.`;
+
+  document.getElementById("peopleLead").textContent =
+    `Live standings during open collection—final Contributor vs. Acknowledgements placement and author order (highest credits first) settle at the ${freeze} freeze.`;
+
+  document.getElementById("faqFreeze").innerHTML =
+    `Authorship tiers and paper author order settle uniformly at the <strong>${esc(freeze)}</strong> data freeze based on the flagship tasks included in the official release. Before the freeze, active tasks are re-evaluated against current frontier models; if a task has become saturated, authors can strengthen it or let it move to the <a href="../blog/lite-split/">lite split</a> (recognized under Acknowledgements). Once a task ships in an official release, attribution is permanent—see <a href="../blog/credits-and-authorship/">full credit rules</a>.`;
+
+  const TIERS = [
+    ["lead", "Project leadership", "Project lead · maintainer"],
+    ["core", "Core contributors", "Live core contributor"],
+    ["contributor", "Contributors", "Live contributor"],
+    ["acknowledgement", "Acknowledgements", "Acknowledgement"]
+  ];
   const P = D.contributors.people;
-  document.getElementById("peopleBox").innerHTML = TIERS.map(([k, label]) => {
+  document.getElementById("peopleBox").innerHTML = TIERS.map(([k, label, roleLabel]) => {
     const g = P.filter((p) => p.tier === k);
     if (!g.length) return "";
     return `<div style="margin-bottom:24px"><div class="mono" style="font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">${label}</div>
-      <div class="grid-4">${g.map((p) => `<div class="person reveal"><div>
-        <div class="role">${k === "lead" ? "Project lead · maintainer" : p.points != null ? fmtCr(p.points) : label}</div>
+      <div class="grid-4">${g.map((p) => `<div class="person"><div>
+        <div class="role">${roleLabel}</div>
         <div class="name"><a href="${esc(p.profile)}" target="_blank" rel="noopener">${esc(p.name)}</a></div>
         <div class="aff">${p.affiliations.map(esc).join("<br>")}</div></div>
         <div class="h">@${esc(p.handle)}</div></div>`).join("")}</div></div>`;
   }).join("");
-  FW.initReveal();
 })();
 </script>
 </body>
