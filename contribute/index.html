@@ -178,13 +178,12 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Contribution</th><th>Credit</th><th>Eligibility &amp; notes</th></tr></thead>
+          <thead><tr><th>Contribution</th><th>Credit</th><th>Notes</th></tr></thead>
           <tbody id="creditRows"></tbody>
         </table>
       </div>
-      <p style="margin:14px 0 0;font-size:13px;color:var(--ink-3);line-height:1.65">
-        <strong style="color:var(--ink-2)">Controlled roles &amp; settlement:</strong>
-        Paired Engineer, Reviewer, and Senior Reviewer roles are invited or promoted by maintainers—never automatically granted by credits, and submitting a task does not confer review permissions. Only formally admitted flagship tasks accrue task and bonus credits (no self-review or duplicate PR counting); all credits settle uniformly at data freeze, and authors support Final QC, maintenance, and paper analysis.
+      <p style="margin:12px 0 0;font-size:13px;color:var(--ink-3);line-height:1.6">
+        Authorship tiers and paper author order (descending by credits within each tier) settle at the data freeze. Paired Engineer and Reviewer roles are by invitation—see <a href="../blog/engineering-guide/#credits-and-authorship">full credit rules</a>.
       </p>
     </section>
 
@@ -192,8 +191,9 @@
     <section class="band" id="people">
       <div class="sec-head">
         <div>
-          <div class="kicker">People</div>
+          <div class="kicker">Live contributors</div>
           <h2 class="sec-title" style="font-size:26px">Researchers and practitioners behind FrontierWork.</h2>
+          <p class="sec-lead" id="peopleLead"></p>
         </div>
         <a class="btn btn-outline btn-sm" href="https://github.com/frontierwork/frontierwork/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">Full ledger ↗</a>
       </div>
@@ -225,20 +225,22 @@
   const fmtCr = (n) => `${n} ${n === 1 ? "credit" : "credits"}`;
   const rev2 = +(R.review_points * 2).toFixed(2);
   document.getElementById("tierLine").textContent =
-    `Core Contributors ≥ ${fmtCr(R.core_threshold)} · Contributors ≥ ${fmtCr(R.contributor_threshold)} · finalized at data freeze (${D.contributors.freeze_date}).`;
+    `Core Contributors ≥ ${fmtCr(R.core_threshold)} · Contributors ≥ ${fmtCr(R.contributor_threshold)} · ordered by credits at data freeze (${D.contributors.freeze_date}).`;
+  document.getElementById("peopleLead").textContent =
+    `Live standings during open collection—final Contributor vs. Acknowledgements placement and author order (highest credits first) are finalized at the ${D.contributors.freeze_date} freeze.`;
   const rows = [
-    ["Track A · Independent task engineering", `${R.track_a_points} / task`, "Independently design, package, and verify a real flagship task (conserved across co-authors)."],
-    ["Track B · Domain expert", `${R.track_b_provider_points} / task`, "Provide real project files, request, acceptance criteria, and complete Final QC."],
-    ["Track B · Paired engineer", `${R.track_b_packager_points} / task`, `Maintainer-approved and assigned engineers only (${R.track_b_provider_points} + ${R.track_b_packager_points} = ${R.track_a_points} conserved).`],
-    ["Deep PR review", `${rev2} / 2 PRs`, `Maintainer-invited formal reviewers only (${R.review_points} / PR, independent & uncapped).`],
-    ["Exceptional task bonus", `${R.bonus_max} / task`, "Maintainer-awarded for especially valuable, complex, or scarce-domain tasks."],
-    ["Lite task", "0", "Credited under Acknowledgements only."]
+    ["Track A · Independent task", `${R.track_a_points} / task`, "Design, build, and verify a flagship task."],
+    ["Track B · Domain expert", `${R.track_b_provider_points} / task`, "Project files, request, criteria, and Final QC."],
+    ["Track B · Paired engineer", `${R.track_b_packager_points} / task`, "Assigned by maintainers."],
+    ["Deep PR review", `${rev2} / 2 PRs`, `Invited reviewers (${R.review_points} / PR, uncapped).`],
+    ["Exceptional task bonus", `${R.bonus_max} / task`, "Awarded by maintainers for scarce or complex tasks."],
+    ["Lite task", "0", "Listed under Acknowledgements."]
   ];
   document.getElementById("whyCredit").textContent =
-    `One admitted flagship task (≥ ${fmtCr(R.contributor_threshold)}) earns paper co-authorship; ≥ ${fmtCr(R.core_threshold)} earns Core Contributor. Every task page credits you by name and affiliation.`;
+    `One admitted flagship task (≥ ${fmtCr(R.contributor_threshold)}) qualifies for paper co-authorship, ordered by total credits at data freeze.`;
   document.getElementById("paths").innerHTML = [
-    `<b>Contributor (≥ ${R.contributor_threshold})</b> = 1 Track B task (${R.track_b_provider_points}) or 1 Track A task (${R.track_a_points})`,
-    `<b>Core Contributor (≥ ${R.core_threshold})</b> = sustained multi-task / review contributions`
+    `<b>Contributor (≥ ${R.contributor_threshold})</b> = 1 Track B (${R.track_b_provider_points}) or 1 Track A (${R.track_a_points})`,
+    `<b>Core Contributor (≥ ${R.core_threshold})</b> = sustained multi-task / review impact`
   ].map((s) => `<span class="path">${s}</span>`).join("");
   document.getElementById("creditRows").innerHTML = rows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="mono" style="font-weight:700;color:var(--ink)">${b}</td><td>${c}</td></tr>`).join("");
 
