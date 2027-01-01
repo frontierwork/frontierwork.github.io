@@ -46,15 +46,19 @@ If you are not sure how to structure your criteria, check four questions in orde
 
 ## 4. What to Hand Over
 
-Once your proposal is approved, send two items **privately** to your paired Core Contributor (**never upload raw project files to public GitHub**).
+Once your proposal is approved (`/approve`), FrontierWork creates a **private per-task upload folder** (`issue-<N>-<slug>`, hosted on Google Drive) and emails the direct link to the address you submitted in the proposal form (**never upload raw project files to public GitHub**):
+
+- **Google Account email on file:** Access is granted immediately—open the folder link in your approval email and upload your files, `.zip` / `.tar.zst` archives, or project directories directly.
+- **Non-Google institutional or work email on file:** You will receive a short email asking you to reply with **only** your Google Account email address; access opens automatically within ~5 minutes and the folder link is emailed straight back.
+- **Automatic revocation:** External edit access is revoked automatically once the task lands or closes.
 
 ### Desensitization and Consent
 
-Before sharing, strip personal data, credentials, internal hostnames, `.git/` history, editor backups, and unlicensed files—including embedded metadata inside CAD/BIM/Office files and PDF title blocks or XMP tags. Any necessary data substitution must preserve the task's structure and difficulty; document every removal or replacement in `task.md`. Your finished `after/` solution is stored in the **Manual Gated** [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository (restricted to maintainers, certified reviewers, and vetted auditors—never exposed to ordinary benchmark evaluators or model training corpora). See [Data Architecture, Desensitization & Reference Access](../data-and-reference-access/).
+Before sharing, strip personal data, credentials, internal hostnames, `.git/` directories, editor backups, and unlicensed files—including embedded metadata inside CAD/BIM/Office files and PDF title blocks or XMP tags (keep existing project files, configs, and pre-existing quirks intact). Any necessary data substitution must preserve the task's structure and difficulty; document every removal or replacement in `task.md`. Your finished `after/` solution is stored in the **Manual Gated** [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository (restricted to maintainers, certified reviewers, and vetted auditors—never exposed to ordinary benchmark evaluators or model training corpora). See [Data Architecture, Desensitization & Reference Access](../data-and-reference-access/).
 
-### Item 1: Project Files (Option A or B)
+### Item 1: Project Files (`before/` + `after/`)
 
-Pack your project in either layout below (sharing your finished `after/` folder is strongly recommended so your paired engineer can verify the reference run directly; if you only kept `before/` or use Git, mention it and share the before/after commits if available).
+Standard Track B submissions include **both** the pre-change starting workspace (`before/`) and your finished copy (`after/`). If you use Git, you can share the before/after commits with your paired engineer (we strip `.git/` before packaging). Only kept the finished copy? Use Option B below so we can reconstruct `before/`.
 
 ```text
 # Option A: Pre-change and finished versions (recommended)
@@ -83,7 +87,7 @@ Copy and fill out this template (or share it as a separate doc). **Never place `
 - Software & versions:
 - Entrypoint & runtime notes: (command/UI steps to run the project; note any large files, env vars, local services, or GPU/API dependencies)
 - Human effort: Hours / Days / Weeks
-- Files provided: Option A (before + after) / Option B (after only) / before only
+- Files provided: Option A (before + after) / Option B (after only)
 - Desensitization & consent: Credentials, personal data, and unlicensed files removed; cleared for FrontierWork evaluation (changes made: )
 
 ## Background
@@ -107,7 +111,7 @@ Copy and fill out this template (or share it as a separate doc). **Never place `
 
 ### Paired Engineering
 
-Your paired Core Contributor handles all remaining engineering:
+Your paired engineer handles all remaining engineering:
 
 - Reconstructs `before/` from your notes (if Option B).
 - Installs required tools into the shared offline container image.
@@ -123,4 +127,4 @@ When packaging finishes, you receive a plain-language summary of the acceptance 
 2. **Criteria table:** Would you reject a delivery whenever any row fails—and is any important rejection reason missing?
 3. **Test-case results:** Would you accept every passing case, and reject every failing case for the exact reasons listed?
 
-**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC (`/confirm` binds the final commit plus both runtime and reference archive digests) and a maintainer lands the task via `/land`, it joins FrontierWork and counts toward your [contributor credits](../credits-and-authorship/)—you can then revoke your temporary private share link. If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.
+**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC (`/confirm` binds the final commit plus both runtime and reference archive digests) and a maintainer lands the task via `/land`, it joins FrontierWork and counts toward your [contributor credits](../credits-and-authorship/)—external access to your private upload folder is revoked automatically. If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.

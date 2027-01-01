@@ -10,7 +10,7 @@ Every new task PR must reference an approved proposal issue (`proposal:accepted`
 
 1. Submit a short pitch through the [Task Proposal Form](https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform) and wait for `/approve`.
 2. Ensure your machine has **Docker**, **Python 3.11+**, and **Harbor** (`uv tool install harbor`).
-3. Click **Agree and access dataset** once at [`frontierwork/frontierwork-data`](https://huggingface.co/datasets/frontierwork/frontierwork-data) (automatic approval) so you can open runtime Hugging Face PRs. External contributors do **not** need access to the manual-gated [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository—you hand off your `admit` bundle via a private personal staging repo (see §5).
+3. Click **Agree and access dataset** once at [`frontierwork/frontierwork-data`](https://huggingface.co/datasets/frontierwork/frontierwork-data) (automatic approval) so you can open runtime Hugging Face PRs. External contributors do **not** need access to the manual-gated [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository—you hand off your `admit` bundle either through the **private upload folder** emailed upon `/approve`, or via a private personal HF staging repo (see §5).
 
 ## 2. Fork, Scaffold, or Hand Off to a Coding Agent
 
@@ -44,7 +44,7 @@ A FrontierWork task is natively a single-step Harbor task (`schema_version = "1.
 | `task.toml` | Author | Metadata (`field`, `origin`, `difficulty`, `toolchain`, `interface`, `workdir`, `release = "candidate"`, `packages`, `[metadata.credits]`) and timeouts |
 | `instruction.md` | Author | Natural delegation message as received (no numbered procedure, no grading mentions) |
 | `README.md` | Author + `sync` | Reviewer card (`## Origin`, `## Request`, `## Constraints`, `## Reference and controls`, `## Environment`); `sync` fills the two tables |
-| `environment/workspace/` | Author → HF (`runtime`) | Subtract-only starting workspace in Auto Gated `frontierwork-data` (credentials, PII, and unlicensed files removed; real history kept) |
+| `environment/workspace/` | Author → HF (`runtime`) | Subtract-only starting workspace in Auto Gated `frontierwork-data` (credentials, PII, `.git/`, and unlicensed files removed; existing project files and quirks kept) |
 | `solution/files/` | Author → HF (`admit`) | Contributor's reference diff relative to `environment/workspace/`, isolated in Manual Gated `frontierwork-reference` (proves solvability only; never used for scoring) |
 | `tests/constraints.toml` & `tests/checks.py` | Author | Deterministic `goal` (`G`), `preserve` (`P`), and `valid` (`V`) checks graded through real project entrypoints |
 | `tests/data/` | Author → HF (`runtime`) | Optional minimal immutable fixtures or preserved copies of original workspace tests (`frontierwork-data`) |
@@ -76,7 +76,7 @@ harbor run -p tasks/<task-id> -a nop    -o jobs --job-name nop -y      # expect 
 All formal tasks under `tasks/` and `lite/` split externalized payloads across two Hugging Face datasets:
 
 - **Runtime (`runtime.tar.zst`):** `environment/workspace/` and `tests/data/` -> Auto Gated `frontierwork/frontierwork-data`.
-- **Reference (`admit.tar.zst`):** `solution/files/` and `controls/*/files/` -> Manual Gated `frontierwork/frontierwork-reference` (or a private personal staging repo for external contributors).
+- **Reference (`admit.tar.zst`):** `solution/files/` and `controls/*/files/` -> Manual Gated `frontierwork/frontierwork-reference` (external contributors upload via their private per-task upload folder or push to a private personal HF staging repo).
 
 Push strictly through `skills/sync-data/sync.py`:
 
@@ -87,13 +87,20 @@ export HF_TOKEN=<your-hf-token>
 python3 -B skills/sync-data/sync.py push tasks/<task-id>
 
 # External independent contributors (no full reference-repo access needed):
+# 1) Always push runtime via official frontierwork-data PR:
 python3 -B skills/sync-data/sync.py push tasks/<task-id> --tier runtime
+
+# 2) Hand off admit bundle via EITHER:
+#    Option A (no extra HF repo): upload cache/data/<task-id>/admit.tar.zst + manifest.json
+#    to the private Google Drive upload folder (issue-<N>-<slug>) emailed upon /approve.
+#    Option B (private personal HF staging repo):
 python3 -B skills/sync-data/sync.py push tasks/<task-id> \
   --tier admit --staging-repo <your-hf-handle>/fw-<task-id> --private --direct
 ```
 - `sync.py push` verifies target repository `private`/`gated` status before uploading and opens Hugging Face PRs (`refs/pr/<N>` on `frontierwork-data` and `refs/pr/<M>` on `frontierwork-reference`) without touching HF `main`.
-- External contributors grant read access on `<your-hf-handle>/fw-<task-id>` to their assigned reviewer/maintainer; maintainers mirror the verified `admit` bundle into `frontierwork-reference` before `/confirm` and `/land`, after which you delete the temporary private staging repo.
-- **Strictly forbidden:** committing unpacked payload directories into Git, pushing `admit.tar.zst` to `frontierwork-data` or any public repo, uploading loose files or bypassing `sync.py`, passing `--direct` on official HF repos, or committing `HF_TOKEN` anywhere (`repo-no-secrets`).
+- For Option A (private upload folder), maintainers pull and verify your `admit` bundle directly and mirror it into `frontierwork-reference` before `/confirm` and `/land`; external folder access is revoked automatically once the PR lands or closes.
+- For Option B (private HF staging repo), grant read access on `<your-hf-handle>/fw-<task-id>` to your assigned reviewer/maintainer, let maintainers mirror it into `frontierwork-reference` before `/confirm` and `/land`, and delete your temporary private staging repo after merge.
+- **Strictly forbidden:** committing unpacked payload directories into Git, pushing `admit.tar.zst` to `frontierwork-data` or any public repo, uploading loose files or bypassing `sync.py` for HF pushes, passing `--direct` on official HF repos, or committing `HF_TOKEN` anywhere (`repo-no-secrets`).
 
 ## 6. Open the PR, Confirm & Land
 
@@ -105,7 +112,7 @@ git push -u origin feat/<task-id>
 Fill out `.github/PULL_REQUEST_TEMPLATE.md` carefully:
 
 1. Declare the approved proposal on an explicit **`Proposal: #<number>`** line (`proposal-gate` rejects new task PRs without it).
-2. Record **both** Hugging Face references in `## External Data`—runtime **`refs/pr/<N>`** on `frontierwork/frontierwork-data` and reference **`refs/pr/<M>`** on `frontierwork/frontierwork-reference` (or your private staging repo)—without leaving superseded `refs/pr/<X>` tags on the same line, and keep **`[metadata].release = "candidate"`** (never set `"admitted"` manually).
+2. Record **both** Hugging Face references in `## External Data`—runtime **`refs/pr/<N>`** on `frontierwork/frontierwork-data` and reference **`refs/pr/<M>`** on `frontierwork/frontierwork-reference` (or your private staging repo, or note that `admit` was uploaded to your private upload folder)—without leaving superseded `refs/pr/<X>` tags on the same line, and keep **`[metadata].release = "candidate"`** (never set `"admitted"` manually).
 3. Register your profile in `contributors.toml` (no private email) and fill `[metadata.credits]` in `task.toml`.
 4. Leave **Allow edits by maintainers** enabled on your fork PR so atomic `/land` can finalize metadata smoothly.
 5. After reviewers approve and CI is green, comment **`/confirm`** on its own line to bind final desensitization and licensing sign-off to the exact triple (`head_sha` + runtime archive SHA + admit archive SHA). Maintainers then run `/land` (or `/land --lite`) to merge both HF repos and GitHub atomically.

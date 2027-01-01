@@ -42,7 +42,8 @@ Public GitHub PRs and Auto Gated Hugging Face PRs preserve commit history. **Com
 - **Secrets & internal hosts:** Remove API keys, HF/GitHub tokens, SSH keys, internal domains/IPs, proxy URLs, database credentials, and internal codenames.
 - **VCS & editor residue:** Delete `.git/`, `.DS_Store`, `__pycache__/`, `*.FCBak`, `*.blend1`, and host absolute paths (`/Users/...`, `/home/...`).
 - **Compound engineering & binary files (CAD/BIM/EDA/Office/PDF):** Inspect DXF headers (`$LASTSAVEDBY`), ZIP-backed XML and embedded SVG templates (`.FCStd`, `.docx`, `.xlsx`) without corrupting `data:image/...;base64,...` image payloads, redact embedded logos/title-block PNGs, and scrub PDF text layers, raster pixels, and XMP/Info metadata.
-- **External Track A handoff:** External contributors without `frontierwork-reference` access push `runtime` to an official `frontierwork-data` PR and push `admit` to a **private** personal staging repo (`--tier admit --staging-repo <handle>/fw-<task-id> --private --direct`), granting read access to their assigned reviewer and deleting the temporary repo after merge. See the [Engineering Guide](../engineering-guide/).
+- **Per-task private upload folder (Track B & optional Track A):** Upon proposal approval (`/approve`), FrontierWork provisions an isolated private upload folder (`issue-<N>-<slug>`, hosted on Google Drive) and emails the direct link to the author (never a public link; non-Google addresses simply reply with **only** their Google Account email and access opens automatically within ~5 minutes). External edit access is revoked automatically when the task lands or closes.
+- **External Track A handoff:** External contributors without `frontierwork-reference` access push `runtime` to an official `frontierwork-data` PR and hand off `admit` either by uploading `admit.tar.zst` + `manifest.json` to their private per-task upload folder, or by pushing to a **private** personal HF staging repo (`--tier admit --staging-repo <handle>/fw-<task-id> --private --direct`). See the [Engineering Guide](../engineering-guide/).
 
 ## 4. Requesting Manual Access to `frontierwork/frontierwork-reference`
 
@@ -51,7 +52,7 @@ Public GitHub PRs and Auto Gated Hugging Face PRs preserve commit history. **Com
 | Role | Needs Reference Repo? | Approval Policy & Cadence |
 |---|---|---|
 | **Ordinary evaluators & model labs** | **No** | Declined—use Auto Gated `frontierwork-data` |
-| **Single-task contributors (Track A / B)** | **No** | Use Track B private handoff or Track A private staging repo |
+| **Single-task contributors (Track A / B)** | **No** | Use the private per-task upload folder (Track B / A) or a Track A private HF staging repo |
 | **Maintainers** | Yes | Organization-managed access |
 | **Certified Reviewers** | Yes | Approved by at least one Project Lead; reviewed every 6 months |
 | **Certified Paired Engineers** | As needed | Scoped to active packaging assignment; revoked when inactive |
@@ -104,4 +105,4 @@ Access to `frontierwork/frontierwork-reference` is licensed under **`frontierwor
 
 ## 5. Security & Leak Reporting
 
-If you encounter a leaked reference payload, unredacted PII/credentials, or a verifier exploit, **do not post details in public issues or PR comments**. Report privately to `jeffzhizhouw@hkust-gz.edu.cn` following [SECURITY.md](SECURITY.md). Full storage specifications and CLI rules live in [doc/data-storage-spec.md](doc/data-storage-spec.md) and [doc/reference-access.md](doc/reference-access.md).
+If you encounter a leaked reference payload, unredacted PII/credentials, or a verifier exploit, **do not post details in public issues or PR comments**. Report privately to `jeffzhizhouw@hkust-gz.edu.cn` following [SECURITY.md](SECURITY.md). Full storage specifications, intake automation setup, and CLI rules live in [doc/data-storage-spec.md](doc/data-storage-spec.md), [doc/reference-access.md](doc/reference-access.md), and [doc/gdrive-intake-setup.md](doc/gdrive-intake-setup.md).
