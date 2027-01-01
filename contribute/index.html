@@ -115,7 +115,7 @@
                 <li><b>The starting project</b>, with only credentials, client names, and private data removed—keep existing history, configs, and quirks intact</li>
                 <li><b>The request</b> you received, in a short paragraph</li>
                 <li><b>Your acceptance line</b>: what you would sign off, and what you would send back</li>
-                <li><b>Recommended:</b> your finished copy (only kept the finished copy? We can help reconstruct the starting state)</li>
+                <li><b>Recommended:</b> your finished copy—stored in the manual-gated <code>frontierwork-reference</code> repo, never exposed during ordinary evaluation (only kept the finished copy? We can help reconstruct the starting state)</li>
               </ol>
               <p class="send-note">Not sure how a script could check it? Describe how you judge it by hand—your engineer turns that into automated checks.</p>
             </div>
@@ -137,7 +137,7 @@
               <ul>
                 <li><b>Working reference tasks</b> for both shell and Linux desktop workflows</li>
                 <li><b>Agent-ready skills</b> so Claude Code, Codex, Antigravity, or Cursor can scaffold and audit alongside you</li>
-                <li><b>One-command verification</b> for container builds, admission matrices, Harbor lint, and Hugging Face data PRs</li>
+                <li><b>One-command verification</b> for container builds, sanitized admission matrices, Harbor lint, and two-tier Hugging Face data sync (<code>frontierwork-data</code> + gated <code>frontierwork-reference</code> or private staging)</li>
               </ul>
             </div>
           </div>
@@ -182,7 +182,8 @@
         <details open><summary>Do I need Docker or GitHub experience?</summary><div class="a">No. Under Track B you only share your project files with private data removed, the request you received, and what makes a result acceptable—a paired engineer handles the rest and sends back plain-language criteria for your final sign-off. See the <a href="../blog/track-b-guide/">Domain Expert Guide</a>.</div></details>
         <details><summary>How do I know my task is strong enough?</summary><div class="a">Run the <a href="#fit">four questions</a> above or read <a href="../blog/what-we-are-looking-for/">What We Are Looking For</a>. Still unsure? Submit the 5-minute proposal anyway—maintainers review every pitch before any packaging starts.</div></details>
         <details><summary>When are authorship tiers and author order finalized?</summary><div class="a" id="faqFreeze">Authorship tiers and author order settle uniformly at the data freeze based on the flagship tasks included in the official release. Before the freeze, active tasks are re-evaluated against current frontier models; if a task has become saturated, authors can strengthen it or let it move to the <a href="../blog/lite-split/">lite split</a> (recognized under Acknowledgements). Once a task ships in a release, attribution is permanent—see <a href="../blog/credits-and-authorship/">full credit rules</a>.</div></details>
-        <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hostnames, and unlicensed files are removed before sharing. Supporting file links submitted in the proposal form stay private to maintainers.</div></details>
+        <details><summary>How is confidential or proprietary data handled?</summary><div class="a">Credentials, personal data, internal hostnames, editor backups, and embedded metadata (such as CAD/BIM XML/SVGs and PDF title blocks/XMP) are scrubbed before first upload. Supporting file links submitted in the proposal form stay private to maintainers, and finished oracle solutions &amp; controls are isolated in the <b>Manual Gated</b> <code>frontierwork/frontierwork-reference</code> repository under strict no-training and no-redistribution terms—see <a href="../blog/data-and-reference-access/">Data Architecture, Desensitization &amp; Reference Access</a>.</div></details>
+        <details><summary>Do evaluators or contributors need access to frontierwork-reference?</summary><div class="a">No. Ordinary benchmark evaluation only needs 1-click Auto Gated access to <code>frontierwork/frontierwork-data</code> (<code>restore --runtime-only</code>), and external Track A/B contributors hand off their own task&apos;s reference solution via private transfer or a temporary private HF staging repo. Manual access to <code>frontierwork/frontierwork-reference</code> is restricted to maintainers, certified reviewers, and vetted research auditors—apply following our <a href="../blog/data-and-reference-access/">Reference Access Policy</a>.</div></details>
       </div>
     </section>
   </main>

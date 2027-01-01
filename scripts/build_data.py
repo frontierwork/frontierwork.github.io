@@ -138,10 +138,16 @@ def load_open_prs():
 # ---------------------------------------------------------------- minimal Markdown -> HTML (blog)
 def inline(s):
     s = html.escape(s, quote=False)
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    code_spans = []
+    def _save_code(m):
+        code_spans.append(f"<code>{m.group(1)}</code>")
+        return f"\x00CODE{len(code_spans) - 1}\x00"
+    s = re.sub(r"`([^`]+)`", _save_code, s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{link(m.group(2))}">{m.group(1)}</a>', s)
+    for idx, span in enumerate(code_spans):
+        s = s.replace(f"\x00CODE{idx}\x00", span)
     return s
 
 
@@ -242,18 +248,25 @@ BLOG_SOURCES = [
         "summary": "What makes a FrontierWork task good, what makes it genuinely hard, and how graders avoid both shortcuts and false rejections.",
     },
     {
+        "slug": "data-and-reference-access",
+        "local": "scripts/posts/data-and-reference-access.md",
+        "date": "2027-01-01",
+        "category": "Policy",
+        "summary": "Three-repo, two-tier data gating (Auto Gated runtime vs. Manual Gated reference), pre-upload desensitization rules, and how reviewers or auditors request reference access.",
+    },
+    {
         "slug": "track-b-guide",
         "local": "scripts/posts/track-b-guide.md",
-        "date": "2026-12-27",
+        "date": "2027-01-01",
         "category": "Guide",
-        "summary": "How domain experts hand off a real project and plain-language acceptance criteria under Track B—no Docker, GitHub, or grading scripts required.",
+        "summary": "How domain experts hand off a desensitized project and plain-language acceptance criteria under Track B—no Docker, GitHub, or grading scripts required.",
     },
     {
         "slug": "engineering-guide",
         "local": "scripts/posts/engineering-guide.md",
-        "date": "2026-12-28",
+        "date": "2027-01-01",
         "category": "Guide",
-        "summary": "End-to-end Track A runbook for engineers and coding agents: scaffolding, Harbor verification, Hugging Face data sync, PR gates, and real pitfalls from past reviews.",
+        "summary": "End-to-end Track A runbook for engineers and coding agents: desensitization, save-before-admit verification, two-tier Hugging Face sync, PR gates, and real pitfalls from past reviews.",
     },
     {
         "slug": "credits-and-authorship",
