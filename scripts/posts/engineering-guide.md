@@ -2,7 +2,7 @@
 
 This runbook is for **Track A** contributors—and coding agents assisting them—packaging a FrontierWork task end to end with Docker, Harbor, and Hugging Face.
 
-*Prefer zero Docker or GitHub overhead? Use the [Domain Expert Guide (Track B)](../track-b-guide/). Looking for authorship thresholds and credit math? See [Credits, Authorship & Governance Roles](../credits-and-authorship/).*
+*Prefer zero Docker or GitHub overhead? Use the [Domain Expert Guide (Track B)](../track-b-guide/). Looking for two-tier data gating, desensitization rules, or reference-repo access? See [Data Architecture, Desensitization & Reference Access](../data-and-reference-access/). Looking for authorship thresholds and credit math? See [Credits, Authorship & Governance Roles](../credits-and-authorship/).*
 
 ## 1. Prerequisites & Proposal Gate
 
@@ -10,7 +10,7 @@ Every new task PR must reference an approved proposal issue (`proposal:accepted`
 
 1. Submit a short pitch through the [Task Proposal Form](https://docs.google.com/forms/d/e/1FAIpQLSfYVkxSUfSPRWY8sJmqRAjJ5DlL884aD0Esafmyvp1_GbOtCw/viewform) and wait for `/approve`.
 2. Ensure your machine has **Docker**, **Python 3.11+**, and **Harbor** (`uv tool install harbor`).
-3. Click **Agree and access dataset** once at [`frontierwork/frontierwork-data`](https://huggingface.co/datasets/frontierwork/frontierwork-data) (automatic approval) so you can push task archives via a Hugging Face PR.
+3. Click **Agree and access dataset** once at [`frontierwork/frontierwork-data`](https://huggingface.co/datasets/frontierwork/frontierwork-data) (automatic approval) so you can open runtime Hugging Face PRs. External contributors do **not** need access to the manual-gated [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository—you hand off your `admit` bundle via a private personal staging repo (see §5).
 
 ## 2. Fork, Scaffold, or Hand Off to a Coding Agent
 
@@ -46,25 +46,28 @@ A FrontierWork task is natively a single-step Harbor task (`schema_version = "1.
 | `task.toml` | Author | Metadata (`field`, `origin`, `difficulty`, `toolchain`, `interface`, `workdir`, `release = "candidate"`, `packages`, `[metadata.credits]`) and timeouts |
 | `instruction.md` | Author | Natural delegation message as received (no numbered procedure, no grading mentions) |
 | `README.md` | Author + `sync` | Reviewer card (`## Origin`, `## Request`, `## Constraints`, `## Reference and controls`, `## Environment`); `sync` fills the two tables |
-| `environment/workspace/` | Author → HF | Subtract-only starting workspace (credentials, PII, and unlicensed files removed; real history kept) |
-| `solution/files/` | Author → HF | Contributor's reference diff relative to `environment/workspace/` (proves solvability only; never used for scoring) |
+| `environment/workspace/` | Author → HF (`runtime`) | Subtract-only starting workspace in Auto Gated `frontierwork-data` (credentials, PII, and unlicensed files removed; real history kept) |
+| `solution/files/` | Author → HF (`admit`) | Contributor's reference diff relative to `environment/workspace/`, isolated in Manual Gated `frontierwork-reference` (proves solvability only; never used for scoring) |
 | `tests/constraints.toml` & `tests/checks.py` | Author | Deterministic `goal` (`G`), `preserve` (`P`), and `valid` (`V`) checks graded through real project entrypoints |
-| `tests/data/` | Author → HF | Optional immutable fixtures or preserved copies of original workspace tests |
-| `controls/<name>/` | Author → HF | At least one independent `alternative` (`base = "none"`, passes all) + negative controls (`near-miss`, `degenerate`, `stub`, `regression`) |
-| `environment/{Dockerfile,.dockerignore,entrypoint.sh}`, `solution/solve.sh`, `tests/{test.sh,grade.py}` | **Generated (`sync`)** | Never edit by hand; regenerate with `python3 -m frontierwork sync` |
+| `tests/data/` | Author → HF (`runtime`) | Optional minimal immutable fixtures or preserved copies of original workspace tests (`frontierwork-data`) |
+| `controls/<name>/files/` | Author → HF (`admit`) | At least one independent `alternative` (`base = "none"`, passes all) + negative controls (`near-miss`, `degenerate`, `stub`, `regression`) in Manual Gated `frontierwork-reference` |
+| `environment/{Dockerfile,.dockerignore,entrypoint.sh}`, `solution/solve.sh`, `tests/{test.sh,grade.py}` | **Generated (`sync`)** | Never edit by hand; regenerate with `python3 -m frontierwork sync` (`solution/solve.sh` is byte-locked to the official scaffold) |
 
-## 4. Verify Locally (Sync, Admit, Check & Harbor)
+## 4. Desensitize, Pack & Verify Locally (`save` → `admit` → `check`)
 
-Always build the shared image first so Docker and Harbor can resolve `FROM`, and run Python with `-B` so `__pycache__` / `.pyc` files never trigger static-check errors:
+Before your first `save` and `push`, complete the pre-upload desensitization checklist in [Data Architecture, Desensitization & Reference Access](../data-and-reference-access/) (scrub credentials, PII, `.git/`, `.FCBak`/editor backups, and deep metadata inside CAD/BIM/Office/PDF files, and document every redaction in `## Origin`).
+
+Always build the shared image first, run Python with `-B` (preventing `__pycache__`/`.pyc` static-check failures), and run **`save` before `admit --docker`** so `data.json` and `.gitignore` are hashed into `admission.json`'s `content_sha256`:
 
 ```bash
 python3 -B -m frontierwork image --task tasks/<task-id>
 python3 -B -m frontierwork sync
-python3 -B -m frontierwork admit --docker tasks/<task-id>   # must print "admitted"
+python3 -B -m frontierwork save tasks/<task-id>             # packs runtime + admit .tar.zst and locks data.json
+python3 -B -m frontierwork admit --docker tasks/<task-id>   # must print "admitted"; writes sanitized admission.json
 python3 -B -m frontierwork check                            # must report 0 errors
 ```
 
-Before pushing, run the Harbor checks and self-audit your grader against `skills/review-grader/SKILL.md`:
+Whenever you modify any externalized file under `workspace/`, `tests/data/`, `solution/files/`, or `controls/*/files/`, re-run `save` → `admit --docker` → `check` in that exact order. Before pushing, also run the Harbor checks and self-audit your grader against `skills/review-grader/SKILL.md`:
 
 ```bash
 harbor lint tasks/<task-id>
@@ -72,20 +75,30 @@ harbor run -p tasks/<task-id> -a oracle -o jobs --job-name oracle -y   # expect 
 harbor run -p tasks/<task-id> -a nop    -o jobs --job-name nop -y      # expect reward 0
 ```
 
-## 5. Pack & Push Task Data to Hugging Face
+## 5. Push Split Runtime & Reference Bundles to Hugging Face
 
-All tasks under `tasks/` store `environment/workspace/`, `tests/data/`, `solution/files/`, and `controls/*/files/` as verified `.tar.zst` bundles in `frontierwork/frontierwork-data`, keeping Git diffs clean and lightweight.
+All formal tasks under `tasks/` and `lite/` split externalized payloads across two Hugging Face datasets:
+
+- **Runtime (`runtime.tar.zst`):** `environment/workspace/` and `tests/data/` -> Auto Gated `frontierwork/frontierwork-data`.
+- **Reference (`admit.tar.zst`):** `solution/files/` and `controls/*/files/` -> Manual Gated `frontierwork/frontierwork-reference` (or a private personal staging repo for external contributors).
+
+Push strictly through `skills/sync-data/sync.py`:
 
 ```bash
-python3 -B -m frontierwork save tasks/<task-id>
-python3 -B -m frontierwork check
 export HF_TOKEN=<your-hf-token>
+
+# Maintainers / certified engineers with frontierwork-reference access:
 python3 -B skills/sync-data/sync.py push tasks/<task-id>
+
+# External independent contributors (no full reference-repo access needed):
+python3 -B skills/sync-data/sync.py push tasks/<task-id> --tier runtime
+python3 -B skills/sync-data/sync.py push tasks/<task-id> \
+  --tier admit --staging-repo <your-hf-handle>/fw-<task-id> --private --direct
 ```
 
-- `save` writes `data.json` (locking SHA-256 digests in Git), `.gitignore`, and deterministic `.tar.zst` archives under `cache/data/<task-id>/`.
-- `push` opens a Hugging Face Pull Request (`refs/pr/<N>`) without modifying HF `main`. Copy `refs/pr/<N>` into your GitHub PR description.
-- **Strictly forbidden:** committing unpacked payload directories into Git, uploading loose files to Hugging Face, passing `--direct` on `frontierwork/frontierwork-data`, or committing `HF_TOKEN` anywhere (`repo-no-secrets`).
+- `sync.py push` verifies target repository `private`/`gated` status before uploading and opens Hugging Face PRs (`refs/pr/<N>` on `frontierwork-data` and `refs/pr/<M>` on `frontierwork-reference`) without touching HF `main`.
+- External contributors grant read access on `<your-hf-handle>/fw-<task-id>` to their assigned reviewer/maintainer; maintainers mirror the verified `admit` bundle into `frontierwork-reference` before `/confirm` and `/land`, after which you delete the temporary private staging repo.
+- **Strictly forbidden:** committing unpacked payload directories into Git, pushing `admit.tar.zst` to `frontierwork-data` or any public repo, uploading loose files or bypassing `sync.py`, passing `--direct` on official HF repos, or committing `HF_TOKEN` anywhere (`repo-no-secrets`).
 
 ## 6. Open the PR, Confirm & Land
 
@@ -98,10 +111,10 @@ git push -u origin feat/<task-id>
 Fill out `.github/PULL_REQUEST_TEMPLATE.md` carefully:
 
 1. Declare the approved proposal on an explicit **`Proposal: #<number>`** line (`proposal-gate` rejects new task PRs without it).
-2. Include your paired Hugging Face PR **`refs/pr/<N>`** and keep **`[metadata].release = "candidate"`** (never set `"admitted"` manually).
+2. Record **both** Hugging Face references in `## External Data`—runtime **`refs/pr/<N>`** on `frontierwork/frontierwork-data` and reference **`refs/pr/<M>`** on `frontierwork/frontierwork-reference` (or your private staging repo)—without leaving superseded `refs/pr/<X>` tags on the same line, and keep **`[metadata].release = "candidate"`** (never set `"admitted"` manually).
 3. Register your profile in `contributors.toml` (no private email) and fill `[metadata.credits]` in `task.toml`.
 4. Leave **Allow edits by maintainers** enabled on your fork PR so atomic `/land` can finalize metadata smoothly.
-5. After reviewers approve and CI is green, comment **`/confirm`** on its own line to record final desensitization and licensing sign-off on the exact `head_sha`. Maintainers then run `/land` (or `/land --lite`) to merge both HF and GitHub atomically.
+5. After reviewers approve and CI is green, comment **`/confirm`** on its own line to bind final desensitization and licensing sign-off to the exact triple (`head_sha` + runtime archive SHA + admit archive SHA). Maintainers then run `/land` (or `/land --lite`) to merge both HF repos and GitHub atomically.
 
 ## 7. Real Pitfalls From Past Reviews
 
@@ -113,4 +126,4 @@ These are the exact failure modes repeatedly caught during admission audits and 
 - **Reference overfitting & numeric drift:** Verify behavioral outcomes at the project boundary—drop assertions on private helper names, internal flags, or unrequested output keys. Watch IEEE-754 tie-breaks and `float32` numerical drift (`0.5 * (0.48 + 0.59) != 0.535` broke exact equality in past audits); use scale-aware tolerances paired with anti-degenerate checks.
 - **Anti-shortcut verification:** Never grade from agent-printed stdout logs or mutable test files inside the workspace. Re-run project entrypoints independently, run preserved original test copies from `tests/data/`, and use held-out or fixed-seed inputs where applicable.
 - **Non-copying controls:** Your `alternative` control (`base = "none"`) must be a genuinely distinct valid implementation, not a cosmetic copy of `solution/`. Every constraint must fail in at least one run across `nop` and your negative controls (and `BLKD` rows do not count as true failures).
-- **PR & fork snags:** Most CI blocks on new PRs come from omitting the `Proposal: #<number>` line, stale `admission.json` after editing `tests/` or `task.toml` (re-run `admit --docker` → `save` → `check`), or disabling **Allow edits by maintainers** on a fork PR.
+- **PR & fork snags:** Most CI blocks on new PRs come from omitting the `Proposal: #<number>` line, stale `admission.json` after editing `tests/` or `task.toml` (re-run `save` → `admit --docker` → `check`), or disabling **Allow edits by maintainers** on a fork PR.

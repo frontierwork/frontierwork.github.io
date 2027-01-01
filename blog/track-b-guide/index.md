@@ -50,7 +50,7 @@ Once your proposal is approved, send two items **privately** to your paired Core
 
 ### Desensitization and Consent
 
-Before sharing, strip personal data, credentials, internal hostnames, and unlicensed files. Any necessary data substitution must preserve the task's structure and difficulty—document what you removed or replaced in `task.md`.
+Before sharing, strip personal data, credentials, internal hostnames, `.git/` history, editor backups, and unlicensed files—including embedded metadata inside CAD/BIM/Office files and PDF title blocks or XMP tags. Any necessary data substitution must preserve the task's structure and difficulty; document every removal or replacement in `task.md`. Your finished `after/` solution is stored in the **Manual Gated** [`frontierwork/frontierwork-reference`](https://huggingface.co/datasets/frontierwork/frontierwork-reference) repository (restricted to maintainers, certified reviewers, and vetted auditors—never exposed to ordinary benchmark evaluators or model training corpora). See [Data Architecture, Desensitization & Reference Access](../data-and-reference-access/).
 
 ### Item 1: Project Files (Option A or B)
 
@@ -123,4 +123,4 @@ When packaging finishes, you receive a plain-language summary of the acceptance 
 2. **Criteria table:** Would you reject a delivery whenever any row fails—and is any important rejection reason missing?
 3. **Test-case results:** Would you accept every passing case, and reject every failing case for the exact reasons listed?
 
-**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC and a maintainer merges the task into the flagship split, it joins FrontierWork and counts toward your [contributor credits](../credits-and-authorship/). If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.
+**The engineering team will never silently loosen or tighten your criteria just to make tests pass.** Once you confirm Final QC (`/confirm` binds the final commit plus both runtime and reference archive digests) and a maintainer lands the task via `/land`, it joins FrontierWork and counts toward your [contributor credits](../credits-and-authorship/)—you can then revoke your temporary private share link. If model trials show frontier agents already saturate the task, maintainers may instead place it in the [lite split](../lite-split/) with recognition under Acknowledgements.

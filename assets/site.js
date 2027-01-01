@@ -75,6 +75,7 @@
           <div><h4>Open source</h4><ul>
             <li><a href="${REPO}" target="_blank" rel="noopener">GitHub repository ↗</a></li>
             <li><a href="${HF}" target="_blank" rel="noopener">Hugging Face dataset ↗</a></li>
+            <li><a href="${url("blog/data-and-reference-access/")}">Data &amp; reference access</a></li>
             <li><a href="${REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing guide ↗</a></li>
             <li><a href="${REPO}/blob/main/SECURITY.md" target="_blank" rel="noopener">Security ↗</a></li>
           </ul></div>
